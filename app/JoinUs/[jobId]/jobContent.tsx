@@ -2,7 +2,6 @@
 
 import { useRef } from "react";
 import NotFound from "@/app/not-found";
-import Metadata from "@/components/metadata";
 import { getJobById } from "@/lib/JobData";
 import { Skeleton } from "@/components/ui/skeleton";
 
@@ -26,7 +25,7 @@ export default function JobContent({ jobId }) {
 
   return (
     <>
-      <Metadata params={job.title} />
+      <title>{`${job.title} | ALG`}</title>
       <header className="bg-linear-to-br from-orange-50 to-orange-100 dark:from-[#0b0b10] dark:to-[#09090B] shadow-sm w-full">
         <div className="px-4 py-6 mx-auto text-center max-w-7xl sm:px-6 lg:px-8">
           <h1 className="mt-36 mb-3 text-4xl font-bold  text-wrap lg:text-6xl">

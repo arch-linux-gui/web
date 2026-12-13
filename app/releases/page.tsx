@@ -1,15 +1,15 @@
-import Metadata from "@/components/metadata";
 import ReleasePage from "./ReleasePage";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = {
-  title: "Releases | ALG",
-  description: "Arka Linux GUI Release History",
-};
+export const metadata = pageMetadata(
+  "Releases",
+  "Release notes, changelogs and download links for every Arka Linux GUI release.",
+  "/releases",
+);
 
 export default function Releases() {
   return (
     <section className="relative">
-      <Metadata params="Releases" />
       <ReleasePage />
     </section>
   );
