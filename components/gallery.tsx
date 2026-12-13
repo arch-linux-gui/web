@@ -5,32 +5,13 @@ import Marquee from "./ui/marquee";
 import { motion, useInView } from "motion/react";
 import { useRef } from "react";
 
-const categories = {
-  desktop: {
-    title: "Desktop Experience",
-    images: [
-      { img: "https://github.com/arch-linux-gui/artwork/blob/master/desktop-screenshots/ss-with-apps/theme/plasma/terminal.png?raw=true", caption: "KDE Plasma Desktop" },
-      { img: "https://github.com/arch-linux-gui/artwork/blob/master/desktop-screenshots/ss-with-apps/theme/gnome-41/program-launcher.png?raw=true", caption: "GNOME Launcher" },
-      { img: "https://github.com/arch-linux-gui/artwork/blob/master/desktop-screenshots/ss-with-apps/theme/xfce/xfce4-apps.png?raw=true", caption: "XFCE Application Menu" },
-    ],
-  },
-  apps: {
-    title: "Pre-installed Applications",
-    images: [
-      { img: "https://github.com/arch-linux-gui/artwork/blob/master/desktop-screenshots/ss-with-apps/theme/gnome-41/app-menu.png?raw=true", caption: "Application Grid" },
-      { img: "https://github.com/arch-linux-gui/artwork/blob/master/desktop-screenshots/ss-with-apps/theme/plasma/plasma-bluetooth.png?raw=true", caption: "System Settings" },
-      { img: "https://github.com/arch-linux-gui/artwork/blob/master/desktop-screenshots/ss-with-apps/theme/plasma/installer.png?raw=true", caption: "Calamares Installer" },
-    ],
-  },
-};
-
 const allImages = [
-  { img: "https://github.com/arch-linux-gui/artwork/blob/master/desktop-screenshots/ss-with-apps/theme/plasma/terminal.png?raw=true" },
-  { img: "https://github.com/arch-linux-gui/artwork/blob/master/desktop-screenshots/ss-with-apps/theme/gnome-41/app-menu.png?raw=true" },
-  { img: "https://github.com/arch-linux-gui/artwork/blob/master/desktop-screenshots/ss-with-apps/theme/plasma/plasma-bluetooth.png?raw=true" },
-  { img: "https://github.com/arch-linux-gui/artwork/blob/master/desktop-screenshots/ss-with-apps/theme/gnome-41/program-launcher.png?raw=true" },
-  { img: "https://github.com/arch-linux-gui/artwork/blob/master/desktop-screenshots/ss-with-apps/theme/xfce/xfce4-apps.png?raw=true" },
-  { img: "https://github.com/arch-linux-gui/artwork/blob/master/desktop-screenshots/ss-with-apps/theme/plasma/installer.png?raw=true" },
+  { img: "/screenshots/gallery-plasma-terminal.webp", width: 1600, height: 855, caption: "KDE Plasma desktop with a terminal open" },
+  { img: "/screenshots/gallery-gnome-app-menu.webp", width: 1366, height: 768, caption: "GNOME desktop with the Applications menu open" },
+  { img: "/screenshots/gallery-plasma-bluetooth.webp", width: 1600, height: 900, caption: "Bluetooth device wizard on KDE Plasma" },
+  { img: "/screenshots/gallery-gnome-program-launcher.webp", width: 1366, height: 768, caption: "GNOME activities overview with the app grid" },
+  { img: "/screenshots/gallery-xfce-apps.webp", width: 1600, height: 900, caption: "XFCE desktop with the file manager, installer and terminal" },
+  { img: "/screenshots/installer.webp", width: 1396, height: 896, caption: "Calamares installer on KDE Plasma" },
 ];
 
 const firstRow = allImages.slice(0, allImages.length / 2);
@@ -77,12 +58,12 @@ export function Gallery() {
       <div className="relative w-full">
         <Marquee pauseOnHover className="[--duration:20s] relative z-10">
           {firstRow.map((item) => (
-            <DialogBasicImage key={item.img} img={item.img} />
+            <DialogBasicImage key={item.img} {...item} />
           ))}
         </Marquee>
         <Marquee reverse pauseOnHover className="[--duration:20s] relative z-10 mt-4">
           {secondRow.map((item) => (
-            <DialogBasicImage key={item.img} img={item.img} />
+            <DialogBasicImage key={item.img} {...item} />
           ))}
         </Marquee>
         <div className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-linear-to-r from-orange-100/90 to-transparent dark:from-[#09090B]/90 z-20"></div>

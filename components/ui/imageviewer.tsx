@@ -8,7 +8,14 @@ import {
 } from "./dialog";
 import { XIcon } from "lucide-react";
 
-export function DialogBasicImage({ img }: { img: string }) {
+type DialogBasicImageProps = {
+  img: string;
+  width: number;
+  height: number;
+  caption: string;
+};
+
+export function DialogBasicImage({ img, width, height, caption }: DialogBasicImageProps) {
   return (
     <Dialog
       transition={{
@@ -20,7 +27,7 @@ export function DialogBasicImage({ img }: { img: string }) {
         <div className="relative w-[260px] sm:w-[320px] md:w-[420px] lg:w-[560px] aspect-video">
           <DialogImage
             src={img}
-            alt="Gallery image"
+            alt={caption}
             className="absolute inset-0 h-full w-full rounded-[4px] object-cover hover:cursor-zoom-in"
           />
         </div>
@@ -29,8 +36,9 @@ export function DialogBasicImage({ img }: { img: string }) {
         <DialogContent className="relative">
           <DialogImage
             src={img}
-            alt="Sony Style Store in the Sony Center complex - Berlin, Germany (2000)"
-            className="h-auto w-full max-w-[100vw] rounded-[4px] object-cover lg:h-screen"
+            alt={caption}
+            className="h-auto max-h-[90vh] w-[min(95vw,var(--img-width))] rounded-[4px] object-contain"
+            style={{ aspectRatio: `${width} / ${height}`, "--img-width": `${width}px` } as React.CSSProperties}
           />
         </DialogContent>
         <DialogClose

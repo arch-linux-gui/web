@@ -201,7 +201,7 @@ export default function HeroSection() {
                 <div className="absolute inset-0 bg-linear-to-r from-orange-300/20 to-orange-500/20 dark:from-orange-400/10 dark:to-orange-600/10 rounded-lg shadow-2xl">
                   <div className="absolute inset-2 bg-white dark:bg-gray-800 rounded-lg overflow-hidden">
                     <Image
-                      src="https://github.com/arch-linux-gui/artwork/blob/dev/desktop-screenshots/ss-with-apps/theme/plasma/terminal.png?raw=true"
+                      src="/screenshots/gallery-plasma-terminal.webp"
                       alt="Arka Linux GUI Desktop"
                       fill
                       priority={true}
