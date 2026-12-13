@@ -4,6 +4,7 @@ import { DialogBasicImage } from "./ui/imageviewer";
 import Marquee from "./ui/marquee";
 import { motion, useInView } from "motion/react";
 import { useRef } from "react";
+import { requirements } from "@/lib/requirements";
 
 const allImages = [
   { img: "/screenshots/gallery-plasma-terminal.webp", width: 1600, height: 855, caption: "KDE Plasma desktop with a terminal open" },
@@ -152,13 +153,16 @@ export function GetStartedSection() {
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-gray-600 dark:text-gray-400">
               <div>
-                <strong className="text-orange-600 dark:text-orange-400">CPU:</strong> 64-bit x86_64, 2+ cores
+                <strong className="text-orange-600 dark:text-orange-400">CPU:</strong> 64-bit x86_64,{" "}
+                {requirements.minimum.cpuCores}+ cores ({requirements.recommended.cpuCores} recommended)
               </div>
               <div>
-                <strong className="text-orange-600 dark:text-orange-400">RAM:</strong> 2GB minimum, 4GB recommended
+                <strong className="text-orange-600 dark:text-orange-400">RAM:</strong> {requirements.minimum.ram}{" "}
+                minimum, {requirements.recommended.ram} recommended
               </div>
               <div>
-                <strong className="text-orange-600 dark:text-orange-400">Storage:</strong> 10GB minimum, 50GB recommended
+                <strong className="text-orange-600 dark:text-orange-400">Storage:</strong>{" "}
+                {requirements.minimum.storage} minimum, {requirements.recommended.storage} recommended
               </div>
             </div>
           </div>
