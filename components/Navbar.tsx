@@ -9,7 +9,8 @@ import { Button } from "./ui/button";
 
 const navItems = {
   Downloads: "/downloads",
-  // Releases: "/releases",
+  Apps: "/apps",
+  Releases: "/releases",
   Tutorials: "/tutorials",
   Support: "https://discord.com/invite/NgAFEw9Tkf",
   Sourceforge: "https://sourceforge.net/projects/arch-linux-gui/",
