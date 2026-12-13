@@ -3,6 +3,7 @@ import { LazyVideo } from "@/components/ui/lazy-video";
 import Loader from "@/lib/loader";
 import { Suspense, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import Link from "next/link";
 const install = [
   {
     title: "Verify your Arka Linux GUI Download",
@@ -52,15 +53,6 @@ const multiboot = [
 ];
 
 const archSpecific = [
-  {
-    title: "Install Software from AUR (pamac as example)",
-    description: `In this video, we take a look at how to install software from the Arch User Repository (AUR). The AUR exposes the Arch Linux user to the largest software database in the entire Linux community.
-    Software in the AUR is not compiled, most of the time and has to be done locally. In this video we discuss two methods:
-    1. Manual Method with makepkg (paru is the example)
-    2. With help of an AUR helper (that was just installed in the step above), and pamac-all is the example.
-    Alternate title to this video can also be How to install Pamac. The reason pamac is not included in the ALG ISOs is because pamac is Manjaro's project. It has nothing to do with Arch directly, apart from the fact the many people actually like it.`,
-    url: "BwvQUtv1eM0",
-  },
   {
     title: "Install Google Chrome On Arch Linux",
     description: `This video is simillar to the above video. We take a look at how to install Google's Chrome Browser from AUR.`,
@@ -179,6 +171,19 @@ const TutorialPage = () => {
         <h1 className="mt-8 mb-8 text-3xl font-bold text-center md:text-5xl md:mb-12 bg-clip-text text-transparent bg-linear-to-r from-orange-500 to-orange-700 dark:from-orange-400 dark:to-orange-300">
           Arch Linux Specific Videos
         </h1>
+
+        <div className="bg-white/50 dark:bg-gray-800/50 backdrop-blur-xs rounded-2xl border border-orange-200/50 dark:border-orange-800/50 shadow-lg p-6 md:p-8 mb-8">
+          <h2 className="mb-3 text-xl font-bold md:text-2xl text-gray-800 dark:text-gray-100">
+            Installing AUR software on ALG
+          </h2>
+          <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
+            ALG installs software from the AUR with Explorer, its app store. Explorer shows you each PKGBUILD to
+            approve and builds the package as your user. You don&apos;t need an AUR helper such as yay or paru.{" "}
+            <Link href="/apps#explorer" className="font-semibold text-orange-600 dark:text-orange-400 hover:underline">
+              Learn more about Explorer
+            </Link>
+          </p>
+        </div>
 
         {archSpecific.map((video, index) => (
           <div
