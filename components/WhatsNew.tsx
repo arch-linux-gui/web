@@ -2,10 +2,9 @@
 
 import { useScroll } from "@/context/scrollContext";
 import { motion, useInView } from "motion/react";
-import { Monitor, Package, Rocket, Shield, Zap, Palette, Download, Users } from "lucide-react";
+import { Monitor, Package, Rocket, Shield, Zap, Palette, Download, Users, ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
 
 // 1. Why ALG / Highlights Section
 export function WhyALGSection() {
@@ -30,13 +29,13 @@ export function WhyALGSection() {
     },
     {
       icon: Rocket,
-      title: "Welcome Application",
-      description: "Get started easily with our guided setup and post-installation configuration tool.",
+      title: "Archer, the Welcome App",
+      description: "Starts the installer, shows your hardware and offers drivers for it, and sets up themes, mirrors and updates.",
     },
     {
       icon: Package,
-      title: "GUI Package Manager",
-      description: "Browse and install software visually with our user-friendly app store (coming soon).",
+      title: "Explorer, the App Store",
+      description: "Search, install, remove and update software from the Arch repositories and the AUR, without the terminal.",
     },
     {
       icon: Zap,
@@ -46,7 +45,7 @@ export function WhyALGSection() {
     {
       icon: Users,
       title: "Beginner-Friendly Arch",
-      description: "All the power of Arch Linux with none of the complexity - perfect for newcomers.",
+      description: "Arch Linux underneath, with graphical tools to install, set up and update it.",
     },
     {
       icon: Download,
@@ -116,144 +115,58 @@ export function WhyALGSection() {
   );
 }
 
-// 2. Desktop Previews Section
-export function DesktopPreviewsSection() {
-  const [activeDesktop, setActiveDesktop] = useState<"kde" | "gnome" | "xfce">("kde");
-  const sectionRef = useScroll().whatsNewRef;
-  const isInView = useInView(sectionRef, { once: true, amount: 0.2 });
-
-  const desktops = {
-    kde: {
-      name: "KDE Plasma",
-      description: "Feature-rich and highly customizable. Perfect for users familiar with Windows.",
-      image: "https://github.com/arch-linux-gui/artwork/blob/dev/desktop-screenshots/desktop-ss/themed/plasma.png?raw=true",
-    },
-    gnome: {
-      name: "GNOME",
-      description: "Modern and elegant with a focus on simplicity. Ideal for users coming from macOS.",
-      image: "https://github.com/arch-linux-gui/artwork/blob/master/desktop-screenshots/desktop-ss/themed/gnome-41.png?raw=true",
-    },
-    xfce: {
-      name: "XFCE",
-      description: "Lightweight and traditional. Great for older hardware or minimal resource usage.",
-      image: "https://github.com/arch-linux-gui/artwork/blob/dev/desktop-screenshots/desktop-ss/themed/xfce-themed.png?raw=true",
-    },
-  };
-
-  return (
-    <section className="relative py-16 md:py-24 bg-linear-to-br from-orange-100 to-orange-50 dark:from-[#09090B] dark:to-[#0b0b10] overflow-hidden">
-      {/* Dot Grid Pattern */}
-      <div className="absolute inset-0 z-0">
-        <svg className="absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <pattern id="dotPatternDesktop" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
-              <circle cx="2" cy="2" r="1.5" fill="rgba(249,115,22,0.1)" />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#dotPatternDesktop)" />
-        </svg>
-      </div>
-
-      <div className="container mx-auto px-4 relative z-10">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-3xl md:text-6xl font-bold text-center mb-4 bg-clip-text text-transparent bg-linear-to-r from-orange-500 to-orange-700 dark:from-orange-400 dark:to-orange-300"
-        >
-          Choose Your Desktop
-        </motion.h2>
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-lg md:text-xl text-center text-gray-600 dark:text-gray-400 mb-8 max-w-3xl mx-auto"
-        >
-          ALG offers three beautiful desktop environments, each pre-configured and themed for the best experience.
-        </motion.p>
-
-        {/* Desktop Tabs */}
-        <div className="flex justify-center gap-4 mb-8">
-          {Object.entries(desktops).map(([key, desktop]) => (
-            <button
-              key={key}
-              onClick={() => setActiveDesktop(key as "kde" | "gnome" | "xfce")}
-              className={`px-6 py-3 rounded-full font-semibold transition-all duration-300 ${
-                activeDesktop === key
-                  ? "bg-orange-500 text-white shadow-lg scale-105"
-                  : "bg-white/50 dark:bg-gray-800/50 text-gray-700 dark:text-gray-300 hover:bg-orange-100 dark:hover:bg-gray-700"
-              }`}
-            >
-              {desktop.name}
-            </button>
-          ))}
-        </div>
-
-        {/* Desktop Preview */}
-        <motion.div
-          key={activeDesktop}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="max-w-6xl mx-auto"
-        >
-          <div className="relative rounded-2xl overflow-hidden shadow-2xl bg-white dark:bg-gray-800 p-2">
-            <div className="relative aspect-video">
-              <Image
-                src={desktops[activeDesktop].image}
-                alt={desktops[activeDesktop].name}
-                fill
-                className="object-cover rounded-lg"
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 70vw"
-              />
-            </div>
-          </div>
-          <div className="mt-6 text-center">
-            <h3 className="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-2">
-              {desktops[activeDesktop].name}
-            </h3>
-            <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-              {desktops[activeDesktop].description}
-            </p>
-          </div>
-        </motion.div>
-
-        <div className="text-center mt-8">
-          <Link
-            href="/downloads"
-            className="inline-block px-8 py-3 bg-orange-500 text-white rounded-full font-semibold text-lg shadow-lg hover:bg-orange-600 transition-all duration-300 hover:scale-105"
-          >
-            Download Your Favorite
-          </Link>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// 3. Features Deep Dive Section
+// 2. Features Deep Dive Section
 export function FeaturesDeepDiveSection() {
   const sectionRef = useScroll().whatsNewRef;
   const isInView = useInView(sectionRef, { once: true, amount: 0.2 });
 
-  const features = [
+  const features: {
+    title: string;
+    description: string;
+    image: string;
+    // Shown instead of image when the site is in dark mode.
+    darkImage?: string;
+    width: number;
+    height: number;
+    highlights: string[];
+    link?: string;
+  }[] = [
     {
       title: "Graphical Installer",
-      description: "Installing Arch Linux has never been easier. Our Calamares-based installer guides you through every step with a clean, intuitive interface. Choose your partitions, set up your system, and customize your installation - all without touching the terminal.",
-      image: "https://github.com/arch-linux-gui/artwork/blob/dev/desktop-screenshots/ss-with-apps/theme/plasma/installer.png?raw=true",
+      description: "ALG installs with Calamares, a graphical installer that guides you through every step. Choose your partitions, create your user and set up your system without touching the terminal.",
+      image: "/screenshots/installer.webp",
+      width: 1396,
+      height: 896,
       highlights: ["Automatic partitioning", "Manual partition control", "Offline installation support", "Multi-boot configuration"],
     },
     {
-      title: "Welcome Application",
-      description: "First boot? No problem. Our welcome app helps you get started with post-installation tasks, system updates, driver installation, and essential software setup. Everything you need to configure your new system in one place.",
-      image: "https://github.com/arch-linux-gui/artwork/blob/dev/other/welcome.png?raw=true",
-      highlights: ["System update wizard", "Driver detection", "Essential apps installer", "Quick tips & tutorials"],
+      title: "Archer, the Welcome App",
+      description: "Archer opens when you log in. On the live ISO it starts the installer. On your new system it shows your hardware, offers drivers for it, and sets up themes, mirrors and updates.",
+      image: "/screenshots/archer-home-light.webp",
+      darkImage: "/screenshots/archer-home-dark.webp",
+      width: 780,
+      height: 579,
+      highlights: [
+        "Shows which driver each graphics card uses, in plain words",
+        "Optional drivers: microcode, NVIDIA, Vulkan, virtual machine tools",
+        "Light and dark themes with previews",
+        "Mirror ranking by country and one-click system update",
+      ],
+      link: "/apps#archer",
     },
     {
-      title: "App Store (Shipped as beta package)",
-      description: "Browse and install applications with ease using our graphical package manager. Search through thousands of packages from official repositories and AUR, read descriptions, view screenshots, and install with a single click.",
-      image: "https://github.com/arch-linux-gui/artwork/blob/dev/other/app-store.png?raw=true",
-      highlights: ["Visual package browsing", "AUR integration", "One-click installation", "Package ratings & reviews"],
+      title: "Explorer, the App Store",
+      description: "Explorer finds, installs, removes and updates software from the official Arch repositories and the AUR. It checks your system for common problems first and explains errors in plain words.",
+      image: "/screenshots/explorer-search-dark.webp",
+      width: 1280,
+      height: 800,
+      highlights: [
+        "Official repositories and the AUR in one search",
+        "AUR builds without yay or paru, after you approve each PKGBUILD",
+        "Never does a partial upgrade",
+        "One-click fixes for common problems",
+      ],
+      link: "/apps#explorer",
     },
   ];
 
@@ -299,32 +212,42 @@ export function FeaturesDeepDiveSection() {
                 </p>
                 <ul className="space-y-2">
                   {feature.highlights.map((highlight) => (
-                    <li key={highlight} className="flex items-center gap-2 text-gray-700 dark:text-gray-300">
-                      <div className="w-2 h-2 rounded-full bg-orange-500"></div>
+                    <li key={highlight} className="flex items-start gap-2 text-gray-700 dark:text-gray-300">
+                      <div className="w-2 h-2 mt-2 shrink-0 rounded-full bg-orange-500"></div>
                       {highlight}
                     </li>
                   ))}
                 </ul>
+                {feature.link && (
+                  <Link
+                    href={feature.link}
+                    className="inline-flex items-center gap-2 mt-6 font-semibold text-orange-600 dark:text-orange-400 hover:text-orange-700 dark:hover:text-orange-300 transition-colors duration-300"
+                  >
+                    Learn more
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                )}
               </div>
-              <div className="flex-1">
-                <div className={`relative rounded-2xl overflow-hidden shadow-2xl ${
-                  feature.title === "Welcome Application"
-                    ? "bg-linear-to-br from-orange-50 to-orange-100 dark:from-gray-900 dark:to-gray-800 p-4"
-                    : "bg-white dark:bg-gray-800 p-2"
-                }`}>
-                  <div className="relative aspect-video">
+              <div className="flex-1 w-full">
+                <div className="relative rounded-2xl overflow-hidden shadow-2xl bg-white dark:bg-gray-800 p-2">
+                  <Image
+                    src={feature.image}
+                    alt={feature.title}
+                    width={feature.width}
+                    height={feature.height}
+                    className={`w-full h-auto rounded-lg ${feature.darkImage ? "dark:hidden" : ""}`}
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                  />
+                  {feature.darkImage && (
                     <Image
-                      src={feature.image}
+                      src={feature.darkImage}
                       alt={feature.title}
-                      fill
-                      className={`${
-                        feature.title === "Welcome Application"
-                          ? "object-contain"
-                          : "object-cover"
-                      } rounded-lg`}
-                      sizes="(max-width: 768px) 100vw, 50vw"
+                      width={feature.width}
+                      height={feature.height}
+                      className="w-full h-auto rounded-lg hidden dark:block"
+                      sizes="(max-width: 1024px) 100vw, 50vw"
                     />
-                  </div>
+                  )}
                 </div>
               </div>
             </motion.div>
