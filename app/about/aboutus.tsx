@@ -4,38 +4,40 @@ import { Link } from "next-view-transitions";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
+const initialTeamMembers = [
+  {
+    name: "",
+    role: "Founder and Core Team - Developer",
+    image: "",
+    github: "https://github.com/demonkillerr",
+    description:
+      "DemonKiller is the original creator and lead developer of Arka Linux GUI. He started the project in late 2020 with goal to make Arch Linux more accessible to users around the world.",
+  },
+  {
+    name: "",
+    role: "Core Team - SysAdmin",
+    image: "",
+    github: "https://github.com/Akash6222",
+    description:
+      "Core team member focused on scripting, system administration, package maintenance, testing and automation to improve the stability and user experience of Arka Linux GUI.",
+  },
+  {
+    name: "",
+    role: "Core Team - Developer",
+    image: "",
+    github: "https://github.com/harshau007",
+    description:
+      "A core team developer focused on feature development, application development and automation to improve the functionality and user experience of Arka Linux GUI.",
+  },
+];
+
 const AboutPage = () => {
-  const [teamMembers, setTeamMembers] = useState([
-    {
-      name: "",
-      role: "Founder and Core Team - Developer",
-      image: "",
-      github: "https://github.com/demonkillerr",
-      description:
-        "DemonKiller is the original creator and lead developer of Arka Linux GUI. He started the project in late 2020 with goal to make Arch Linux more accessible to users around the world.",
-    },
-    {
-      name: "",
-      role: "Core Team - SysAdmin",
-      image: "",
-      github: "https://github.com/Akash6222",
-      description:
-        "Core team member focused on scripting, system administration, package maintenance, testing and automation to improve the stability and user experience of Arka Linux GUI.",
-    },
-    {
-      name: "",
-      role: "Core Team - Developer",
-      image: "",
-      github: "https://github.com/harshau007",
-      description:
-        "A core team developer focused on feature development, application development and automation to improve the functionality and user experience of Arka Linux GUI.",
-    },
-  ]);
+  const [teamMembers, setTeamMembers] = useState(initialTeamMembers);
 
   useEffect(() => {
     const fetchGitHubProfiles = async () => {
       const updatedMembers = await Promise.all(
-        teamMembers.map(async (member) => {
+        initialTeamMembers.map(async (member) => {
           try {
             const response = await fetch(
               `https://api.github.com/users/${member.github.split("/").pop()}`,
