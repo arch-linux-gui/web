@@ -8,6 +8,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
 import { Zap, Shield, Package, Settings, Calendar, Sparkles } from "lucide-react";
+import { releaseData } from "@/lib/Isodata";
 
 export default function HeroSection() {
   const { resolvedTheme } = useTheme();
@@ -95,11 +96,11 @@ export default function HeroSection() {
                 >
                   <Sparkles className="w-4 h-4 text-orange-600 dark:text-orange-400" />
                   <span className="text-sm font-semibold text-orange-700 dark:text-orange-300">
-                    Latest Release: v2025.10
+                    Latest Release: {releaseData.releaseVer}
                   </span>
                   <span className="text-xs text-orange-600 dark:text-orange-400 flex items-center gap-1">
                     <Calendar className="w-3 h-3" />
-                    October 2025
+                    {releaseData.releaseDate}
                   </span>
                 </Link>
               </motion.div>

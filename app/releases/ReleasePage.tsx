@@ -2,13 +2,13 @@
 
 import { Calendar, Download, Package, Sparkles, CheckCircle2, AlertCircle } from "lucide-react";
 import Link from "next/link";
+import { releaseData } from "@/lib/Isodata";
 
 interface Release {
   version: string;
   date: string;
   codename?: string;
   type: "major" | "minor" | "patch";
-  isLatest?: boolean;
   highlights: string[];
   changes: {
     added?: string[];
@@ -28,7 +28,6 @@ const releases: Release[] = [
     version: "2025.10",
     date: "October 2025",
     type: "major",
-    isLatest: true,
     highlights: [
       "Updated to latest kernel and software packages",
       "Improved hardware compatibility",
@@ -94,6 +93,17 @@ const releases: Release[] = [
   },
 ];
 
+// The current release is defined once, in lib/Isodata.ts. On release day,
+// bump releaseData there and add a matching entry at the top of `releases`.
+const latestVersion = releaseData.releaseVer.replace(/^v/, "");
+const latestRelease = releases.find((release) => release.version === latestVersion);
+
+if (!latestRelease || latestRelease.date !== releaseData.releaseDate) {
+  throw new Error(
+    `releases needs an entry for ${releaseData.releaseVer} dated "${releaseData.releaseDate}" (releaseData in lib/Isodata.ts)`,
+  );
+}
+
 export default function ReleasePage() {
   return (
     <div className="min-h-screen bg-linear-to-br from-orange-50 to-orange-100 dark:from-[#0b0b10] dark:to-[#09090B] px-4 sm:px-12 md:px-20 py-12 lg:px-28">
@@ -116,10 +126,10 @@ export default function ReleasePage() {
           </div>
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div className="text-white">
-              <div className="text-3xl font-bold mb-2">Version {releases[0].version}</div>
+              <div className="text-3xl font-bold mb-2">Version {latestVersion}</div>
               <div className="flex items-center gap-2 text-orange-100">
                 <Calendar className="w-4 h-4" />
-                <span>{releases[0].date}</span>
+                <span>{releaseData.releaseDate}</span>
               </div>
             </div>
             <Link
@@ -140,7 +150,7 @@ export default function ReleasePage() {
               className="relative bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden border-2 border-orange-200 dark:border-orange-800/50 hover:shadow-xl transition-shadow duration-300"
             >
               {/* Latest Badge */}
-              {release.isLatest && (
+              {release.version === latestVersion && (
                 <div className="absolute top-4 right-4 z-10">
                   <div className="px-3 py-1 bg-orange-500 text-white text-sm font-semibold rounded-full flex items-center gap-1">
                     <Sparkles className="w-4 h-4" />
