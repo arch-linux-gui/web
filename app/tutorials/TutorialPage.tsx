@@ -55,12 +55,12 @@ const multiboot = [
 const archSpecific = [
   {
     title: "Install Google Chrome On Arch Linux",
-    description: `This video is simillar to the above video. We take a look at how to install Google's Chrome Browser from AUR.`,
+    description: `We take a look at how to install Google's Chrome Browser from AUR.`,
     url: "f2lY3k5o84w",
   },
   {
     title: "Install Zoom On Arch Linux",
-    description: `This video is simillar to the above two videos. We take a look at how to install Zoom video conferencing tool. We see two methods, one from official ZOOM download center and second from the AUR.`,
+    description: `We take a look at how to install Zoom video conferencing tool. We see two methods, one from official ZOOM download center and second from the AUR.`,
     url: "hR97lCdizmk",
   },
 ];
