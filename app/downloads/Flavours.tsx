@@ -42,7 +42,7 @@ const ChecksumDisplay: React.FC<{ checksum: string }> = ({ checksum }) => {
         </code>
         <button
           onClick={handleCopy}
-          className="flex-shrink-0 p-2 bg-orange-500 hover:bg-orange-600 dark:bg-orange-600 dark:hover:bg-orange-500 text-white rounded transition-all duration-200"
+          className="shrink-0 p-2 bg-orange-500 hover:bg-orange-600 dark:bg-orange-600 dark:hover:bg-orange-500 text-white rounded transition-all duration-200"
           title={copied ? "Copied!" : "Copy to clipboard"}
         >
           {copied ? (
@@ -72,7 +72,7 @@ const DesktopEnvironment: React.FC<DesktopEnvironmentProps> = ({
 
   const contentSection = (
     <div className="flex flex-col justify-center p-6 md:p-8">
-      <h2 className="mb-4 text-3xl font-bold md:text-5xl bg-clip-text text-transparent bg-gradient-to-r from-orange-500 to-orange-700 dark:from-orange-400 dark:to-orange-300">
+      <h2 className="mb-4 text-3xl font-bold md:text-5xl bg-clip-text text-transparent bg-linear-to-r from-orange-500 to-orange-700 dark:from-orange-400 dark:to-orange-300">
         {title}
       </h2>
       <p className="mb-6 leading-relaxed text-gray-700 dark:text-gray-300 md:text-lg">
@@ -122,7 +122,7 @@ const DesktopEnvironment: React.FC<DesktopEnvironmentProps> = ({
   );
 
   return (
-    <div className="bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm rounded-2xl border border-orange-200/50 dark:border-orange-800/50 shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden">
+    <div className="bg-white/50 dark:bg-gray-800/50 backdrop-blur-xs rounded-2xl border border-orange-200/50 dark:border-orange-800/50 shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden">
       <div className="grid grid-cols-1 gap-0 md:grid-cols-2">
         {isReversed ? (
           <>
@@ -142,7 +142,7 @@ const DesktopEnvironment: React.FC<DesktopEnvironmentProps> = ({
 
 export default function Flavours() {
   return (
-    <section className="relative bg-gradient-to-br from-orange-50 to-orange-100 dark:from-[#0b0b10] dark:to-[#09090B] pt-4 md:pt-0 px-4 sm:px-12 md:px-20 md:pb-12 lg:px-28 overflow-hidden">
+    <section className="relative bg-linear-to-br from-orange-50 to-orange-100 dark:from-[#0b0b10] dark:to-[#09090B] pt-4 md:pt-0 px-4 sm:px-12 md:px-20 md:pb-12 lg:px-28 overflow-hidden">
       {/* Dot Grid Pattern */}
       <div className="absolute inset-0 z-0">
         <svg className="absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg">

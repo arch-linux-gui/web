@@ -1,8 +1,9 @@
 "use client";
 
-import { motion, useMotionValueEvent, useScroll } from "framer-motion";
+import { motion, useMotionValueEvent, useScroll } from "motion/react";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import Image from "next/image";
+import { Link } from "next-view-transitions";
 import { useEffect, useState } from "react";
 import { Button } from "./ui/button";
 
@@ -28,6 +29,9 @@ export default function CenteredDockToStickyNavbar() {
     ).matches;
 
     if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
+      // Reads localStorage/matchMedia after hydration so the server-rendered
+      // icon matches the first client render.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setIsDarkMode(true);
       document.documentElement.classList.add("dark");
     } else {
@@ -96,7 +100,7 @@ export default function CenteredDockToStickyNavbar() {
                 : "px-4 md:px-6 py-3"
             }`}
           >
-            <a
+            <Link
               href="/"
               className="text-xl font-bold pr-5 text-gray-900 dark:text-white"
             >
@@ -107,7 +111,7 @@ export default function CenteredDockToStickyNavbar() {
                 alt="ALG Logo"
                 className="bg-gray-900 rounded-full"
               />
-            </a>
+            </Link>
             <div className="hidden md:flex space-x-1">
               {Object.entries(navItems).map(([key, value]) => (
                 <motion.a

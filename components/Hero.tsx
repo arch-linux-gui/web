@@ -2,7 +2,7 @@
 
 import { TextEffect } from "@/components/ui/text-effect";
 import { useScroll } from "@/context/scrollContext";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion } from "motion/react";
 import { useTheme } from "next-themes";
 import Image from "next/image";
 import Link from "next/link";
@@ -40,7 +40,7 @@ export default function HeroSection() {
         y: 0,
         transition: {
           duration: 0.5,
-          ease: "easeOut",
+          ease: "easeOut" as const,
         },
       },
     },
@@ -54,7 +54,7 @@ export default function HeroSection() {
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         transition={{ duration: 0.3 }}
-        className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-orange-50 to-orange-100 dark:from-[#0b0b10] dark:to-[#09090B] pb-5"
+        className="relative min-h-screen flex items-center justify-center overflow-hidden bg-linear-to-br from-orange-50 to-orange-100 dark:from-[#0b0b10] dark:to-[#09090B] pb-5"
       >
         {/* Dot Grid Pattern Background */}
         <div className="absolute inset-0 z-0">
@@ -75,7 +75,7 @@ export default function HeroSection() {
 
         <div className="container mx-auto px-4 z-10">
           <motion.div
-            className="flex flex-col items-center justify-between pt-[8rem]"
+            className="flex flex-col items-center justify-between pt-32"
             variants={fancyVariants}
             initial="hidden"
             animate="visible"
@@ -107,7 +107,7 @@ export default function HeroSection() {
               <TextEffect
                 per="word"
                 variants={fancyVariants}
-                className="text-4xl lg:text-6xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-orange-500 to-orange-700 dark:from-orange-400 dark:to-orange-300"
+                className="text-4xl lg:text-6xl font-bold mb-4 bg-clip-text text-transparent bg-linear-to-r from-orange-500 to-orange-700 dark:from-orange-400 dark:to-orange-300"
               >
                 Welcome to Arka Linux GUI
               </TextEffect>
@@ -143,7 +143,7 @@ export default function HeroSection() {
                 className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto mb-8"
                 variants={fancyVariants.item}
               >
-                <div className="flex flex-col items-center p-4 rounded-lg bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm border border-orange-200/50 dark:border-orange-800/50 hover:shadow-lg transition-all duration-300 hover:scale-105">
+                <div className="flex flex-col items-center p-4 rounded-lg bg-white/50 dark:bg-gray-800/50 backdrop-blur-xs border border-orange-200/50 dark:border-orange-800/50 hover:shadow-lg transition-all duration-300 hover:scale-105">
                   <div className="w-12 h-12 mb-3 rounded-full bg-orange-100 dark:bg-orange-900/50 flex items-center justify-center">
                     <Zap className="w-6 h-6 text-orange-600 dark:text-orange-400" />
                   </div>
@@ -155,7 +155,7 @@ export default function HeroSection() {
                   </p>
                 </div>
 
-                <div className="flex flex-col items-center p-4 rounded-lg bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm border border-orange-200/50 dark:border-orange-800/50 hover:shadow-lg transition-all duration-300 hover:scale-105">
+                <div className="flex flex-col items-center p-4 rounded-lg bg-white/50 dark:bg-gray-800/50 backdrop-blur-xs border border-orange-200/50 dark:border-orange-800/50 hover:shadow-lg transition-all duration-300 hover:scale-105">
                   <div className="w-12 h-12 mb-3 rounded-full bg-orange-100 dark:bg-orange-900/50 flex items-center justify-center">
                     <Shield className="w-6 h-6 text-orange-600 dark:text-orange-400" />
                   </div>
@@ -167,7 +167,7 @@ export default function HeroSection() {
                   </p>
                 </div>
 
-                <div className="flex flex-col items-center p-4 rounded-lg bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm border border-orange-200/50 dark:border-orange-800/50 hover:shadow-lg transition-all duration-300 hover:scale-105">
+                <div className="flex flex-col items-center p-4 rounded-lg bg-white/50 dark:bg-gray-800/50 backdrop-blur-xs border border-orange-200/50 dark:border-orange-800/50 hover:shadow-lg transition-all duration-300 hover:scale-105">
                   <div className="w-12 h-12 mb-3 rounded-full bg-orange-100 dark:bg-orange-900/50 flex items-center justify-center">
                     <Package className="w-6 h-6 text-orange-600 dark:text-orange-400" />
                   </div>
@@ -179,7 +179,7 @@ export default function HeroSection() {
                   </p>
                 </div>
 
-                <div className="flex flex-col items-center p-4 rounded-lg bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm border border-orange-200/50 dark:border-orange-800/50 hover:shadow-lg transition-all duration-300 hover:scale-105">
+                <div className="flex flex-col items-center p-4 rounded-lg bg-white/50 dark:bg-gray-800/50 backdrop-blur-xs border border-orange-200/50 dark:border-orange-800/50 hover:shadow-lg transition-all duration-300 hover:scale-105">
                   <div className="w-12 h-12 mb-3 rounded-full bg-orange-100 dark:bg-orange-900/50 flex items-center justify-center">
                     <Settings className="w-6 h-6 text-orange-600 dark:text-orange-400" />
                   </div>
@@ -198,7 +198,7 @@ export default function HeroSection() {
               variants={fancyVariants.item}
             >
               <div className="relative w-full aspect-video max-w-7xl mx-auto">
-                <div className="absolute inset-0 bg-gradient-to-r from-orange-300/20 to-orange-500/20 dark:from-orange-400/10 dark:to-orange-600/10 rounded-lg shadow-2xl">
+                <div className="absolute inset-0 bg-linear-to-r from-orange-300/20 to-orange-500/20 dark:from-orange-400/10 dark:to-orange-600/10 rounded-lg shadow-2xl">
                   <div className="absolute inset-2 bg-white dark:bg-gray-800 rounded-lg overflow-hidden">
                     <Image
                       src="https://github.com/arch-linux-gui/artwork/blob/dev/desktop-screenshots/ss-with-apps/theme/plasma/terminal.png?raw=true"

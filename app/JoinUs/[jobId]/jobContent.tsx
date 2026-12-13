@@ -1,24 +1,16 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import NotFound from "@/app/not-found";
 import Metadata from "@/components/metadata";
 import { getJobById } from "@/lib/JobData";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export default function JobContent({ jobId }) {
-  const [job, setJob] = useState(null);
-  const [loading, setLoading] = useState(true);
+  // The lookup is synchronous, so derive the job during render.
+  const job = jobId ? getJobById(jobId as number) : null;
+  const loading = !jobId;
   const applySectionRef = useRef(null);
-
-  useEffect(() => {
-    if (jobId) {
-      setLoading(true);
-      const foundJob = getJobById(jobId as number);
-      setJob(foundJob);
-      setLoading(false);
-    }
-  }, [jobId]);
 
   const handleApplyClick = () => {
     applySectionRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -35,9 +27,9 @@ export default function JobContent({ jobId }) {
   return (
     <>
       <Metadata params={job.title} />
-      <header className="bg-gradient-to-br from-orange-50 to-orange-100 dark:from-[#0b0b10] dark:to-[#09090B] shadow w-full">
+      <header className="bg-linear-to-br from-orange-50 to-orange-100 dark:from-[#0b0b10] dark:to-[#09090B] shadow-sm w-full">
         <div className="px-4 py-6 mx-auto text-center max-w-7xl sm:px-6 lg:px-8">
-          <h1 className="mt-[9rem] mb-3 text-4xl font-bold  text-wrap lg:text-6xl">
+          <h1 className="mt-36 mb-3 text-4xl font-bold  text-wrap lg:text-6xl">
             {job.title}
           </h1>
           <p className="text-xl">{job.location}</p>
@@ -61,7 +53,7 @@ export default function JobContent({ jobId }) {
       </header>
       <main className="flex-1 w-full py-10">
         <div className="mx-auto max-w-7xl sm:px-6 lg:px-8">
-          <div className="bg-gradient-to-br from-orange-50 to-orange-100 dark:from-[#0b0b10] dark:to-[#09090B] shadow-md rounded-lg p-6 mb-6 lg:pl-[5rem] lg:pr-[5rem]">
+          <div className="bg-linear-to-br from-orange-50 to-orange-100 dark:from-[#0b0b10] dark:to-[#09090B] shadow-md rounded-lg p-6 mb-6 lg:pl-20 lg:pr-20">
             <p className="mb-4 text-lg">{job.description}</p>
 
             <h2
@@ -131,9 +123,9 @@ export default function JobContent({ jobId }) {
 function JobSkeleton() {
   return (
     <div className="w-full">
-      <header className="bg-gradient-to-br from-orange-50 to-orange-100 dark:from-[#0b0b10] dark:to-[#09090B] shadow w-full">
+      <header className="bg-linear-to-br from-orange-50 to-orange-100 dark:from-[#0b0b10] dark:to-[#09090B] shadow-sm w-full">
         <div className="px-4 py-6 mx-auto text-center max-w-7xl sm:px-6 lg:px-8">
-          <Skeleton className="mt-[9rem] mb-3 h-16 w-3/4 mx-auto" />
+          <Skeleton className="mt-36 mb-3 h-16 w-3/4 mx-auto" />
           <Skeleton className="h-6 w-1/4 mx-auto mb-4" />
           <div className="flex flex-wrap justify-center mt-2">
             {[1, 2, 3].map((_, index) => (
@@ -145,7 +137,7 @@ function JobSkeleton() {
       </header>
       <main className="flex-1 w-full py-10">
         <div className="mx-auto max-w-7xl sm:px-6 lg:px-8">
-          <div className="bg-gradient-to-br from-orange-50 to-orange-100 dark:from-[#0b0b10] dark:to-[#09090B] shadow-md rounded-lg p-6 mb-6 lg:pl-[5rem] lg:pr-[5rem]">
+          <div className="bg-linear-to-br from-orange-50 to-orange-100 dark:from-[#0b0b10] dark:to-[#09090B] shadow-md rounded-lg p-6 mb-6 lg:pl-20 lg:pr-20">
             <Skeleton className="h-4 w-full mb-4" />
             <Skeleton className="h-4 w-5/6 mb-4" />
             <Skeleton className="h-4 w-4/6 mb-4" />

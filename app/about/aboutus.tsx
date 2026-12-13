@@ -58,9 +58,9 @@ const AboutPage = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-orange-50 to-orange-100 dark:from-[#0b0b10] dark:to-[#09090B] py-16 px-6">
+    <div className="min-h-screen bg-linear-to-br from-orange-50 to-orange-100 dark:from-[#0b0b10] dark:to-[#09090B] py-16 px-6">
       <div className="container mx-auto">
-        <div className="text-center mb-16 mt-[6rem]">
+        <div className="text-center mb-16 mt-24">
           <h1 className="text-6xl font-bold mb-6">About Us</h1>
           <p className="text-2xl font-bold max-w-3xl mx-auto">
             Welcome to Arka Linux GUI, formerly known as Arch Linux GUI.
@@ -129,7 +129,7 @@ const AboutPage = () => {
               rel="noopener noreferrer"
               className="block h-full"
             >
-              <div className="bg-gradient-to-br from-orange-50 to-orange-100 dark:from-[#0b0b10] dark:to-[#09090B] rounded-lg shadow-lg p-8 text-center cursor-pointer transition-all duration-300 h-full hover:shadow-xl hover:scale-105 hover:bg-gradient-to-br hover:from-orange-100 hover:to-orange-200 dark:hover:from-[#0f0f15] dark:hover:to-[#0d0d10]">
+              <div className="bg-linear-to-br from-orange-50 to-orange-100 dark:from-[#0b0b10] dark:to-[#09090B] rounded-lg shadow-lg p-8 text-center cursor-pointer transition-all duration-300 h-full hover:shadow-xl hover:scale-105 hover:bg-linear-to-br hover:from-orange-100 hover:to-orange-200 dark:hover:from-[#0f0f15] dark:hover:to-[#0d0d10]">
                 <div className="flex flex-col h-full justify-between">
                   <div>
                     <Image

@@ -2,7 +2,7 @@
 
 import { DialogBasicImage } from "./ui/imageviewer";
 import Marquee from "./ui/marquee";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView } from "motion/react";
 import { useRef } from "react";
 
 const categories = {
@@ -43,7 +43,7 @@ export function Gallery() {
   return (
     <section 
       ref={sectionRef}
-      className="relative py-16 md:py-24 flex flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-orange-100 to-orange-50 dark:from-[#09090B] dark:to-[#0b0b10]"
+      className="relative py-16 md:py-24 flex flex-col items-center justify-center overflow-hidden bg-linear-to-br from-orange-100 to-orange-50 dark:from-[#09090B] dark:to-[#0b0b10]"
     >
       {/* Dot Grid Pattern */}
       <div className="absolute inset-0 z-0">
@@ -61,7 +61,7 @@ export function Gallery() {
         initial={{ opacity: 0, y: 20 }}
         animate={isInView ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.6 }}
-        className="mt-5 mb-8 text-3xl md:text-6xl font-bold text-center bg-clip-text text-transparent bg-gradient-to-r from-orange-500 to-orange-700 dark:from-orange-400 dark:to-orange-300 relative z-10"
+        className="mt-5 mb-8 text-3xl md:text-6xl font-bold text-center bg-clip-text text-transparent bg-linear-to-r from-orange-500 to-orange-700 dark:from-orange-400 dark:to-orange-300 relative z-10"
       >
         See ALG in Action
       </motion.h2>
@@ -85,8 +85,8 @@ export function Gallery() {
             <DialogBasicImage key={item.img} img={item.img} />
           ))}
         </Marquee>
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-orange-100/90 to-transparent dark:from-[#09090B]/90 z-20"></div>
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-1/3 bg-gradient-to-l from-orange-100/90 to-transparent dark:from-[#09090B]/90 z-20"></div>
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-linear-to-r from-orange-100/90 to-transparent dark:from-[#09090B]/90 z-20"></div>
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-1/3 bg-linear-to-l from-orange-100/90 to-transparent dark:from-[#09090B]/90 z-20"></div>
       </div>
     </section>
   );
@@ -121,7 +121,7 @@ export function GetStartedSection() {
   return (
     <section 
       ref={sectionRef}
-      className="relative py-16 md:py-24 bg-gradient-to-br from-orange-50 to-orange-100 dark:from-[#0b0b10] dark:to-[#09090B] overflow-hidden"
+      className="relative py-16 md:py-24 bg-linear-to-br from-orange-50 to-orange-100 dark:from-[#0b0b10] dark:to-[#09090B] overflow-hidden"
     >
       {/* Dot Grid Pattern */}
       <div className="absolute inset-0 z-0">
@@ -142,7 +142,7 @@ export function GetStartedSection() {
           transition={{ duration: 0.6 }}
           className="text-center mb-12"
         >
-          <h2 className="text-3xl md:text-6xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-orange-500 to-orange-700 dark:from-orange-400 dark:to-orange-300">
+          <h2 className="text-3xl md:text-6xl font-bold mb-4 bg-clip-text text-transparent bg-linear-to-r from-orange-500 to-orange-700 dark:from-orange-400 dark:to-orange-300">
             Ready to Get Started?
           </h2>
           <p className="text-lg md:text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto mb-8">
@@ -165,7 +165,7 @@ export function GetStartedSection() {
           </div>
 
           {/* System Requirements */}
-          <div className="max-w-3xl mx-auto mb-12 p-6 bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm rounded-xl border border-orange-200/50 dark:border-orange-800/50">
+          <div className="max-w-3xl mx-auto mb-12 p-6 bg-white/50 dark:bg-gray-800/50 backdrop-blur-xs rounded-xl border border-orange-200/50 dark:border-orange-800/50">
             <h3 className="text-xl font-semibold mb-4 text-gray-800 dark:text-gray-100">
               Minimum System Requirements
             </h3>
@@ -196,7 +196,7 @@ export function GetStartedSection() {
               href={resource.link}
               target={resource.link.startsWith("http") ? "_blank" : undefined}
               rel={resource.link.startsWith("http") ? "noopener noreferrer" : undefined}
-              className="p-6 rounded-xl bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm border border-orange-200/50 dark:border-orange-800/50 hover:shadow-lg transition-all duration-300 hover:scale-105 text-center"
+              className="p-6 rounded-xl bg-white/50 dark:bg-gray-800/50 backdrop-blur-xs border border-orange-200/50 dark:border-orange-800/50 hover:shadow-lg transition-all duration-300 hover:scale-105 text-center"
             >
               <div className="text-4xl mb-3">{resource.icon}</div>
               <h3 className="text-xl font-semibold mb-2 text-gray-800 dark:text-gray-100">

@@ -96,11 +96,11 @@ const releases: Release[] = [
 
 export default function ReleasePage() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-orange-50 to-orange-100 dark:from-[#0b0b10] dark:to-[#09090B] px-4 sm:px-12 md:px-20 py-12 lg:px-28">
+    <div className="min-h-screen bg-linear-to-br from-orange-50 to-orange-100 dark:from-[#0b0b10] dark:to-[#09090B] px-4 sm:px-12 md:px-20 py-12 lg:px-28">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="text-center mb-12 mt-24">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-orange-500 to-orange-700 dark:from-orange-400 dark:to-orange-300">
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 bg-clip-text text-transparent bg-linear-to-r from-orange-500 to-orange-700 dark:from-orange-400 dark:to-orange-300">
             Release History
           </h1>
           <p className="text-lg text-gray-700 dark:text-gray-300 max-w-2xl mx-auto">
@@ -109,7 +109,7 @@ export default function ReleasePage() {
         </div>
 
         {/* Quick Download Section for Latest Release */}
-        <div className="mb-12 p-6 bg-gradient-to-r from-orange-500 to-orange-600 dark:from-orange-600 dark:to-orange-700 rounded-2xl shadow-xl">
+        <div className="mb-12 p-6 bg-linear-to-r from-orange-500 to-orange-600 dark:from-orange-600 dark:to-orange-700 rounded-2xl shadow-xl">
           <div className="flex items-center gap-3 mb-4">
             <Sparkles className="w-6 h-6 text-white" />
             <h2 className="text-2xl font-bold text-white">Current Release</h2>
@@ -185,7 +185,7 @@ export default function ReleasePage() {
                         key={idx}
                         className="flex items-start gap-2 text-gray-700 dark:text-gray-300"
                       >
-                        <CheckCircle2 className="w-5 h-5 text-green-600 dark:text-green-400 flex-shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-5 h-5 text-green-600 dark:text-green-400 shrink-0 mt-0.5" />
                         <span>{highlight}</span>
                       </li>
                     ))}

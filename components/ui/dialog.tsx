@@ -8,6 +8,7 @@ import React, {
   useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
 } from "react";
 import {
   motion,
@@ -15,7 +16,7 @@ import {
   MotionConfig,
   Transition,
   Variant,
-} from "framer-motion";
+} from "motion/react";
 import { createPortal } from "react-dom";
 import { cn } from "@/lib/utils";
 import useClickOutside from "@/hooks/useClickOutside";
@@ -210,14 +211,16 @@ type DialogContainerProps = {
   style?: React.CSSProperties;
 };
 
+const subscribeNoop = () => () => {};
+
 function DialogContainer({ children }: DialogContainerProps) {
   const { isOpen, uniqueId } = useDialog();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-    return () => setMounted(false);
-  }, []);
+  // false during SSR and hydration, true afterwards (portal target exists).
+  const mounted = useSyncExternalStore(
+    subscribeNoop,
+    () => true,
+    () => false,
+  );
 
   if (!mounted) return null;
 
@@ -227,7 +230,7 @@ function DialogContainer({ children }: DialogContainerProps) {
         <>
           <motion.div
             key={`backdrop-${uniqueId}`}
-            className="fixed inset-0 h-full w-full bg-white/40 backdrop-blur-sm dark:bg-black/40"
+            className="fixed inset-0 h-full w-full bg-white/40 backdrop-blur-xs dark:bg-black/40"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

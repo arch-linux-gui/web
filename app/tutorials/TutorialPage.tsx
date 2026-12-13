@@ -100,7 +100,7 @@ const miscellaneous = [
 ];
 const TutorialPage = () => {
   return (
-    <div className="relative flex flex-col items-center px-4 sm:px-12 md:px-20 md:pb-12 lg:px-28 bg-gradient-to-br from-orange-50 to-orange-100 dark:from-[#0b0b10] dark:to-[#09090B] overflow-hidden">
+    <div className="relative flex flex-col items-center px-4 sm:px-12 md:px-20 md:pb-12 lg:px-28 bg-linear-to-br from-orange-50 to-orange-100 dark:from-[#0b0b10] dark:to-[#09090B] overflow-hidden">
       {/* Dot Grid Pattern */}
       <div className="absolute inset-0 z-0">
         <svg className="absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg">
@@ -114,14 +114,14 @@ const TutorialPage = () => {
       </div>
 
       <div className="relative z-10 w-full">
-        <h1 className="mb-8 text-3xl font-bold text-center mt-36 md:text-5xl md:mb-12 bg-clip-text text-transparent bg-gradient-to-r from-orange-500 to-orange-700 dark:from-orange-400 dark:to-orange-300">
+        <h1 className="mb-8 text-3xl font-bold text-center mt-36 md:text-5xl md:mb-12 bg-clip-text text-transparent bg-linear-to-r from-orange-500 to-orange-700 dark:from-orange-400 dark:to-orange-300">
           Installation Videos
         </h1>
 
         {install.map((video, index) => (
           <div
             key={index}
-            className="bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm rounded-2xl border border-orange-200/50 dark:border-orange-800/50 shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden mb-8"
+            className="bg-white/50 dark:bg-gray-800/50 backdrop-blur-xs rounded-2xl border border-orange-200/50 dark:border-orange-800/50 shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden mb-8"
           >
             <div className="flex flex-col md:flex-row gap-0">
               <div className="md:w-1/2 p-2">
@@ -145,14 +145,14 @@ const TutorialPage = () => {
           </div>
         ))}
 
-        <h1 className="mt-8 mb-8 text-3xl font-bold text-center md:text-5xl md:mb-12 bg-clip-text text-transparent bg-gradient-to-r from-orange-500 to-orange-700 dark:from-orange-400 dark:to-orange-300">
+        <h1 className="mt-8 mb-8 text-3xl font-bold text-center md:text-5xl md:mb-12 bg-clip-text text-transparent bg-linear-to-r from-orange-500 to-orange-700 dark:from-orange-400 dark:to-orange-300">
           Multi-Boot with other OS
         </h1>
 
         {multiboot.map((video, index) => (
           <div
             key={index}
-            className="bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm rounded-2xl border border-orange-200/50 dark:border-orange-800/50 shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden mb-8"
+            className="bg-white/50 dark:bg-gray-800/50 backdrop-blur-xs rounded-2xl border border-orange-200/50 dark:border-orange-800/50 shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden mb-8"
           >
             <div className="flex flex-col md:flex-row gap-0">
               <div className="md:w-1/2 p-2">
@@ -176,14 +176,14 @@ const TutorialPage = () => {
           </div>
         ))}
 
-        <h1 className="mt-8 mb-8 text-3xl font-bold text-center md:text-5xl md:mb-12 bg-clip-text text-transparent bg-gradient-to-r from-orange-500 to-orange-700 dark:from-orange-400 dark:to-orange-300">
+        <h1 className="mt-8 mb-8 text-3xl font-bold text-center md:text-5xl md:mb-12 bg-clip-text text-transparent bg-linear-to-r from-orange-500 to-orange-700 dark:from-orange-400 dark:to-orange-300">
           Arch Linux Specific Videos
         </h1>
 
         {archSpecific.map((video, index) => (
           <div
             key={index}
-            className="bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm rounded-2xl border border-orange-200/50 dark:border-orange-800/50 shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden mb-8"
+            className="bg-white/50 dark:bg-gray-800/50 backdrop-blur-xs rounded-2xl border border-orange-200/50 dark:border-orange-800/50 shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden mb-8"
           >
             <div className="flex flex-col md:flex-row gap-0">
               <div className="md:w-1/2 p-2">
@@ -207,14 +207,14 @@ const TutorialPage = () => {
           </div>
         ))}
 
-        <h1 className="mt-8 mb-8 text-3xl font-bold text-center md:text-5xl md:mb-12 bg-clip-text text-transparent bg-gradient-to-r from-orange-500 to-orange-700 dark:from-orange-400 dark:to-orange-300">
+        <h1 className="mt-8 mb-8 text-3xl font-bold text-center md:text-5xl md:mb-12 bg-clip-text text-transparent bg-linear-to-r from-orange-500 to-orange-700 dark:from-orange-400 dark:to-orange-300">
           Miscellaneous Topics
         </h1>
 
         {miscellaneous.map((video, index) => (
           <div
             key={index}
-            className="bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm rounded-2xl border border-orange-200/50 dark:border-orange-800/50 shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden mb-8"
+            className="bg-white/50 dark:bg-gray-800/50 backdrop-blur-xs rounded-2xl border border-orange-200/50 dark:border-orange-800/50 shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden mb-8"
           >
             <div className="flex flex-col md:flex-row gap-0">
               <div className="md:w-1/2 p-2">
@@ -240,7 +240,7 @@ const TutorialPage = () => {
 
         {/* Videos from Other Creators Section */}
         <div className="mt-16 mb-8">
-          <h1 className="mb-8 text-3xl font-bold text-center md:text-5xl md:mb-12 bg-clip-text text-transparent bg-gradient-to-r from-orange-500 to-orange-700 dark:from-orange-400 dark:to-orange-300">
+          <h1 className="mb-8 text-3xl font-bold text-center md:text-5xl md:mb-12 bg-clip-text text-transparent bg-linear-to-r from-orange-500 to-orange-700 dark:from-orange-400 dark:to-orange-300">
             Videos from Other Creators
           </h1>
           <CommunityVideos />
@@ -273,7 +273,7 @@ const CommunityVideos = () => {
   };
 
   return (
-    <div className="bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm rounded-2xl border border-orange-200/50 dark:border-orange-800/50 shadow-lg overflow-hidden p-4 md:p-8 max-w-5xl mx-auto">
+    <div className="bg-white/50 dark:bg-gray-800/50 backdrop-blur-xs rounded-2xl border border-orange-200/50 dark:border-orange-800/50 shadow-lg overflow-hidden p-4 md:p-8 max-w-5xl mx-auto">
       <div className="relative">
         <div className="relative rounded-xl overflow-hidden border-2 border-orange-200 dark:border-orange-800/50 shadow-lg aspect-video">
           <Suspense fallback={<Loader />}>

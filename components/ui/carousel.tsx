@@ -165,6 +165,8 @@ const Carousel = forwardRef<
 
     useEffect(() => {
       if (!emblaMainApi) return;
+      // Initial sync from the external Embla API; later updates come from its events.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       onSelect();
       emblaMainApi.on("select", onSelect);
       emblaMainApi.on("reInit", onSelect);
@@ -199,7 +201,7 @@ const Carousel = forwardRef<
           ref={ref}
           onKeyDownCapture={handleKeyDown}
           className={cn(
-            "grid gap-2 w-full relative focus:outline-none",
+            "grid gap-2 w-full relative focus:outline-hidden",
             className,
           )}
           dir={direction}
@@ -305,7 +307,7 @@ const SliderThumbItem = forwardRef<
     >
       <div
         className={`relative aspect-square h-20 w-full opacity-50 rounded-md transition-opacity ${
-          isSlideActive ? "!opacity-100" : ""
+          isSlideActive ? "opacity-100!" : ""
         }`}
       >
         {children}

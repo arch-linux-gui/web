@@ -1,7 +1,7 @@
 "use client";
 
 import { useScroll } from "@/context/scrollContext";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView } from "motion/react";
 import { Monitor, Package, Rocket, Shield, Zap, Palette, Download, Users } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -58,7 +58,7 @@ export function WhyALGSection() {
   return (
     <section
       ref={whatsNewRef}
-      className="relative py-16 md:py-24 bg-gradient-to-br from-orange-50 to-orange-100 dark:from-[#0b0b10] dark:to-[#09090B] overflow-hidden"
+      className="relative py-16 md:py-24 bg-linear-to-br from-orange-50 to-orange-100 dark:from-[#0b0b10] dark:to-[#09090B] overflow-hidden"
     >
       {/* Dot Grid Pattern */}
       <div className="absolute inset-0 z-0">
@@ -77,7 +77,7 @@ export function WhyALGSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="text-3xl md:text-6xl font-bold text-center mb-4 bg-clip-text text-transparent bg-gradient-to-r from-orange-500 to-orange-700 dark:from-orange-400 dark:to-orange-300"
+          className="text-3xl md:text-6xl font-bold text-center mb-4 bg-clip-text text-transparent bg-linear-to-r from-orange-500 to-orange-700 dark:from-orange-400 dark:to-orange-300"
         >
           Why Choose ALG?
         </motion.h2>
@@ -97,7 +97,7 @@ export function WhyALGSection() {
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="p-6 rounded-xl bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm border border-orange-200/50 dark:border-orange-800/50 hover:shadow-lg transition-all duration-300 hover:scale-105"
+              className="p-6 rounded-xl bg-white/50 dark:bg-gray-800/50 backdrop-blur-xs border border-orange-200/50 dark:border-orange-800/50 hover:shadow-lg transition-all duration-300 hover:scale-105"
             >
               <div className="w-12 h-12 mb-4 rounded-lg bg-orange-100 dark:bg-orange-900/50 flex items-center justify-center">
                 <highlight.icon className="w-6 h-6 text-orange-600 dark:text-orange-400" />
@@ -141,7 +141,7 @@ export function DesktopPreviewsSection() {
   };
 
   return (
-    <section className="relative py-16 md:py-24 bg-gradient-to-br from-orange-100 to-orange-50 dark:from-[#09090B] dark:to-[#0b0b10] overflow-hidden">
+    <section className="relative py-16 md:py-24 bg-linear-to-br from-orange-100 to-orange-50 dark:from-[#09090B] dark:to-[#0b0b10] overflow-hidden">
       {/* Dot Grid Pattern */}
       <div className="absolute inset-0 z-0">
         <svg className="absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg">
@@ -159,7 +159,7 @@ export function DesktopPreviewsSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="text-3xl md:text-6xl font-bold text-center mb-4 bg-clip-text text-transparent bg-gradient-to-r from-orange-500 to-orange-700 dark:from-orange-400 dark:to-orange-300"
+          className="text-3xl md:text-6xl font-bold text-center mb-4 bg-clip-text text-transparent bg-linear-to-r from-orange-500 to-orange-700 dark:from-orange-400 dark:to-orange-300"
         >
           Choose Your Desktop
         </motion.h2>
@@ -258,7 +258,7 @@ export function FeaturesDeepDiveSection() {
   ];
 
   return (
-    <section className="relative py-16 md:py-24 bg-gradient-to-br from-orange-50 to-orange-100 dark:from-[#0b0b10] dark:to-[#09090B] overflow-hidden">
+    <section className="relative py-16 md:py-24 bg-linear-to-br from-orange-50 to-orange-100 dark:from-[#0b0b10] dark:to-[#09090B] overflow-hidden">
       {/* Dot Grid Pattern */}
       <div className="absolute inset-0 z-0">
         <svg className="absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg">
@@ -276,7 +276,7 @@ export function FeaturesDeepDiveSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="text-3xl md:text-6xl font-bold text-center mb-12 bg-clip-text text-transparent bg-gradient-to-r from-orange-500 to-orange-700 dark:from-orange-400 dark:to-orange-300"
+          className="text-3xl md:text-6xl font-bold text-center mb-12 bg-clip-text text-transparent bg-linear-to-r from-orange-500 to-orange-700 dark:from-orange-400 dark:to-orange-300"
         >
           Features that make your life easier
         </motion.h2>
@@ -309,7 +309,7 @@ export function FeaturesDeepDiveSection() {
               <div className="flex-1">
                 <div className={`relative rounded-2xl overflow-hidden shadow-2xl ${
                   feature.title === "Welcome Application"
-                    ? "bg-gradient-to-br from-orange-50 to-orange-100 dark:from-gray-900 dark:to-gray-800 p-4"
+                    ? "bg-linear-to-br from-orange-50 to-orange-100 dark:from-gray-900 dark:to-gray-800 p-4"
                     : "bg-white dark:bg-gray-800 p-2"
                 }`}>
                   <div className="relative aspect-video">

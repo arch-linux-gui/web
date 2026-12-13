@@ -17,7 +17,7 @@ export function DialogBasicImage({ img }: { img: string }) {
       }}
     >
       <DialogTrigger>
-        <div className="relative w-[260px] sm:w-[320px] md:w-[420px] lg:w-[560px] aspect-[16/9]">
+        <div className="relative w-[260px] sm:w-[320px] md:w-[420px] lg:w-[560px] aspect-video">
           <DialogImage
             src={img}
             alt="Gallery image"
@@ -30,7 +30,7 @@ export function DialogBasicImage({ img }: { img: string }) {
           <DialogImage
             src={img}
             alt="Sony Style Store in the Sony Center complex - Berlin, Germany (2000)"
-            className="h-auto w-full max-w-[100vw] rounded-[4px] object-cover lg:h-[100vh]"
+            className="h-auto w-full max-w-[100vw] rounded-[4px] object-cover lg:h-screen"
           />
         </DialogContent>
         <DialogClose
