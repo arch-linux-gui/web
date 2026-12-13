@@ -33,13 +33,9 @@ export default function RootLayout({ children }: RootLayoutProps) {
       <html lang="en" suppressHydrationWarning>
         <head>
           {/* Performance optimizations */}
-          <link rel="dns-prefetch" href="//github.com" />
-          <link rel="dns-prefetch" href="//raw.githubusercontent.com" />
           <link rel="dns-prefetch" href="//www.youtube.com" />
 
           {/* Preconnect to external domains */}
-          <link rel="preconnect" href="https://github.com" />
-          <link rel="preconnect" href="https://raw.githubusercontent.com" />
           <link rel="preconnect" href="https://www.youtube.com" />
 
           {/* Preload critical fonts */}
