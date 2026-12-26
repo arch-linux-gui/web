@@ -125,18 +125,21 @@ export default function HeroSection() {
               </TextEffect>
 
               <motion.div
-                className="flex flex-row justify-center space-y-0 space-x-4 mb-10"
+                className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10"
                 variants={fancyVariants.item}
               >
                 <button
-                  className="w-48 sm:mx-0 px-6 py-3 bg-orange-500 text-white rounded-full font-semibold text-lg shadow-lg hover:bg-orange-600 transition-all duration-300 ease-in-out transform hover:-translate-y-1 dark:bg-orange-600 dark:hover:bg-orange-500"
+                  className="w-48 px-6 py-3 bg-orange-500 text-white rounded-full font-semibold text-lg shadow-lg hover:bg-orange-600 transition-all duration-300 ease-in-out transform hover:-translate-y-1 dark:bg-orange-600 dark:hover:bg-orange-500"
                   onClick={handleKnowMoreClick}
                 >
                   Know More
                 </button>
-                <button className="w-48 mx-auto sm:mx-0 px-6 py-3 bg-white text-orange-500 rounded-full font-semibold text-lg shadow-lg hover:bg-gray-100 transition-all duration-300 ease-in-out transform hover:-translate-y-1 dark:bg-gray-800 dark:text-orange-400 dark:hover:bg-gray-700">
-                  <Link href="/downloads">Download</Link>
-                </button>
+                <Link
+                  href="/downloads"
+                  className="w-48 px-6 py-3 text-center bg-white text-orange-500 rounded-full font-semibold text-lg shadow-lg hover:bg-gray-100 transition-all duration-300 ease-in-out transform hover:-translate-y-1 dark:bg-gray-800 dark:text-orange-400 dark:hover:bg-gray-700"
+                >
+                  Download
+                </Link>
               </motion.div>
 
               {/* Key Features Section */}
