@@ -57,6 +57,18 @@ export default function Requirements() {
               turning on your PC.
             </li>
             <li>Use the arrow keys to highlight your USB drive, then press Enter to boot from it.</li>
+            <li>
+              For the full walkthrough, see the{" "}
+              <a
+                href="https://docs.arkalinuxgui.org/installation/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-2 font-bold text-white hover:text-orange-100"
+              >
+                installation guide
+              </a>{" "}
+              in the documentation.
+            </li>
           </ul>
           <h3 className="mb-1 font-semibold text-white">Selecting the correct graphics driver:</h3>
           <ul className="text-white/95 list-disc list-inside">

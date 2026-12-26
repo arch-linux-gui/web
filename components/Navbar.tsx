@@ -11,10 +11,14 @@ const navItems = {
   Downloads: "/downloads",
   Releases: "/releases",
   Tutorials: "/tutorials",
+  Docs: "https://docs.arkalinuxgui.org",
   Support: "https://discord.com/invite/NgAFEw9Tkf",
   Sourceforge: "https://sourceforge.net/projects/arch-linux-gui/",
   "About": "/about",
 };
+
+// External links (absolute URLs) open in a new tab.
+const isExternal = (href: string) => /^https?:\/\//.test(href);
 
 export default function CenteredDockToStickyNavbar() {
   const [isSticky, setIsSticky] = useState(false);
@@ -117,13 +121,8 @@ export default function CenteredDockToStickyNavbar() {
                 <motion.a
                   key={key}
                   href={value}
-                  target={
-                    key.includes("Support") ||
-                    key.includes("Sourceforge") ||
-                    key.includes("OSDN")
-                      ? "_blank"
-                      : ""
-                  }
+                  target={isExternal(value) ? "_blank" : undefined}
+                  rel={isExternal(value) ? "noopener noreferrer" : undefined}
                   className={`text-gray-600 dark:text-white hover:text-gray-900 dark:hover:text-white px-3 py-2 rounded-full text-sm font-medium transition-colors ${
                     isSticky ? "hover:bg-gray-100 dark:hover:bg-gray-800" : ""
                   }`}
@@ -181,13 +180,8 @@ export default function CenteredDockToStickyNavbar() {
             <a
               key={key}
               href={value}
-              target={
-                key.includes("Support") ||
-                key.includes("Sourceforge") ||
-                key.includes("OSDN")
-                  ? "_blank"
-                  : ""
-              }
+              target={isExternal(value) ? "_blank" : undefined}
+              rel={isExternal(value) ? "noopener noreferrer" : undefined}
               className="block text-gray-600 hover:rounded-full dark:text-gray-300 hover:bg-[#e2e2e7e4] dark:hover:text-white hover:bg-gray-100 dark:hover:bg-[#303037e4] px-4 py-2 text-sm font-medium"
             >
               {key}
