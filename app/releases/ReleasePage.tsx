@@ -16,7 +16,8 @@ interface Release {
     fixed?: string[];
     removed?: string[];
   };
-  downloads: {
+  // Omitted until a release's ISOs are uploaded.
+  downloads?: {
     kde?: string;
     gnome?: string;
     xfce?: string;
@@ -24,6 +25,55 @@ interface Release {
 }
 
 const releases: Release[] = [
+  {
+    version: "2026.12",
+    date: "December 2026",
+    type: "major",
+    highlights: [
+      "The welcome app is now Archer and the app store is now Explorer, both rebuilt in Qt6 and fully functional",
+      "Linux 7.3, KDE Plasma 6.8, GNOME 51 and XFCE 4.20",
+      "Btrfs installs work out of the box, with @, @home, @cache and @log subvolumes and zstd compression",
+      "Better virtual machine support: the display resizes with the window in KVM/QEMU",
+    ],
+    changes: {
+      added: [
+        "Archer 4.4.17 (replaces alg-welcome): theme selector with presets for each desktop, a Hardware and Drivers page that suggests microcode, NVIDIA, Vulkan and virtual machine guest packages, mirrorlist refresh, screen resolution and system updates",
+        "Explorer 0.5.46 (replaces alg-app-store): search, install, remove and update packages from the Arch repositories and the AUR, without partial upgrades",
+        "Explorer builds AUR packages without an AUR helper and shows you each PKGBUILD to review first",
+        "Explorer turns on Chaotic-AUR, multilib and the ALG repositories from its Settings tab, and explains failed operations in plain language",
+        "spice-vdagent for display resizing and a shared clipboard in KVM/QEMU",
+        "Broadcom Wi-Fi driver (broadcom-wl-dkms)",
+        "ALG boot splash, GRUB background and login screen branding",
+      ],
+      updated: [
+        "Linux kernel 7.3.11",
+        "KDE Plasma 6.8.4, KDE Frameworks 6.33, Qt 6.12.1",
+        "GNOME 51.2",
+        "XFCE 4.20",
+        "Firefox 162.0.2",
+        "Mesa 26.3.3",
+        "NVIDIA driver 620.85.02 (open kernel modules, GTX 16 / RTX 20 series and newer)",
+        "Calamares installer 3.4.2",
+        "systemd 263, pacman 7.1, GRUB 2.16",
+        "Live ISO and boot menus updated to archiso 92",
+        "The installer offers ext4, btrfs and xfs",
+        "KDE edition: new users get ALG's Qogir dark colours",
+        "Installed systems keep only the microcode for your CPU, and the NVIDIA driver only if you booted the NVIDIA entry on a supported card",
+      ],
+      fixed: [
+        "Installing to btrfs: the system boots and you can log in",
+        "Installing after booting the live ISO with copy-to-RAM",
+        "Installed systems get a permanent pacman keyring, so added signing keys survive a reboot",
+        "SSH server and cloud-init are turned off on installed systems",
+        "VirtualBox guest services start only inside VirtualBox",
+        "GRUB menu no longer lists an \"(EFI BootNext)\" entry for every firmware boot device",
+      ],
+      removed: [
+        "alg-welcome and alg-app-store: pacman replaces them with Archer and Explorer on upgrade",
+        "iwd: NetworkManager handles Wi-Fi",
+      ],
+    },
+  },
   {
     version: "2025.10",
     date: "October 2025",
