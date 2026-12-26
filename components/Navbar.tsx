@@ -9,7 +9,6 @@ import { Button } from "./ui/button";
 
 const navItems = {
   Downloads: "/downloads",
-  Apps: "/apps",
   Releases: "/releases",
   Tutorials: "/tutorials",
   Support: "https://discord.com/invite/NgAFEw9Tkf",

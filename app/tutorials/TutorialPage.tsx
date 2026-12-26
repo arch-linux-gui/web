@@ -3,7 +3,6 @@ import { LazyVideo } from "@/components/ui/lazy-video";
 import Loader from "@/lib/loader";
 import { Suspense, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import Link from "next/link";
 const install = [
   {
     title: "Verify your Arka Linux GUI Download",
@@ -178,10 +177,7 @@ const TutorialPage = () => {
           </h2>
           <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
             ALG installs software from the AUR with Explorer, its app store. Explorer shows you each PKGBUILD to
-            approve and builds the package as your user. You don&apos;t need an AUR helper such as yay or paru.{" "}
-            <Link href="/apps#explorer" className="font-semibold text-orange-600 dark:text-orange-400 hover:underline">
-              Learn more about Explorer
-            </Link>
+            approve and builds the package as your user. You don&apos;t need an AUR helper such as yay or paru.
           </p>
         </div>
 

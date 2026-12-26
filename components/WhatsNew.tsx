@@ -2,9 +2,8 @@
 
 import { useScroll } from "@/context/scrollContext";
 import { motion, useInView } from "motion/react";
-import { Monitor, Package, Rocket, Shield, Zap, Palette, Download, Users, ArrowRight } from "lucide-react";
+import { Monitor, Package, Rocket, Shield, Zap, Palette, Download, Users } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 
 // 1. Why ALG / Highlights Section
 export function WhyALGSection() {
@@ -129,7 +128,6 @@ export function FeaturesDeepDiveSection() {
     width: number;
     height: number;
     highlights: string[];
-    link?: string;
   }[] = [
     {
       title: "Graphical Installer",
@@ -152,7 +150,6 @@ export function FeaturesDeepDiveSection() {
         "Light and dark themes with previews",
         "Mirror ranking by country and one-click system update",
       ],
-      link: "/apps#archer",
     },
     {
       title: "Explorer, the App Store",
@@ -166,7 +163,6 @@ export function FeaturesDeepDiveSection() {
         "Never does a partial upgrade",
         "One-click fixes for common problems",
       ],
-      link: "/apps#explorer",
     },
   ];
 
@@ -218,15 +214,6 @@ export function FeaturesDeepDiveSection() {
                     </li>
                   ))}
                 </ul>
-                {feature.link && (
-                  <Link
-                    href={feature.link}
-                    className="inline-flex items-center gap-2 mt-6 font-semibold text-orange-600 dark:text-orange-400 hover:text-orange-700 dark:hover:text-orange-300 transition-colors duration-300"
-                  >
-                    Learn more
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
-                )}
               </div>
               <div className="flex-1 w-full">
                 <div className="relative rounded-2xl overflow-hidden shadow-2xl bg-white dark:bg-gray-800 p-2">
