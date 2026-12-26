@@ -112,6 +112,7 @@ function DialogTrigger({
       onKeyDown={handleKeyDown}
       style={style}
       role="button"
+      tabIndex={0}
       aria-haspopup="dialog"
       aria-expanded={isOpen}
       aria-controls={`dialog-content-${uniqueId}`}
@@ -330,15 +331,22 @@ type DialogImageProps = {
   alt: string;
   className?: string;
   style?: React.CSSProperties;
+  width?: number;
+  height?: number;
+  loading?: "eager" | "lazy";
 };
 
-function DialogImage({ src, alt, className, style }: DialogImageProps) {
+function DialogImage({ src, alt, className, style, width, height, loading }: DialogImageProps) {
   const { uniqueId } = useDialog();
 
   return (
     <motion.img
       src={src}
       alt={alt}
+      width={width}
+      height={height}
+      loading={loading}
+      decoding="async"
       className={cn(className)}
       layoutId={`dialog-img-${uniqueId}`}
       style={style}

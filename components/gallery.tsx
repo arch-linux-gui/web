@@ -1,22 +1,148 @@
 "use client";
 
-import { DialogBasicImage } from "./ui/imageviewer";
+import { DialogBasicImage, type GalleryImage } from "./ui/imageviewer";
 import Marquee from "./ui/marquee";
 import { motion, useInView } from "motion/react";
 import { useRef } from "react";
 import { requirements } from "@/lib/requirements";
 
-const allImages = [
-  { img: "/screenshots/gallery-plasma-terminal.webp", width: 1600, height: 855, caption: "KDE Plasma desktop with a terminal open" },
-  { img: "/screenshots/gallery-gnome-app-menu.webp", width: 1366, height: 768, caption: "GNOME desktop with the Applications menu open" },
-  { img: "/screenshots/gallery-plasma-bluetooth.webp", width: 1600, height: 900, caption: "Bluetooth device wizard on KDE Plasma" },
-  { img: "/screenshots/gallery-gnome-program-launcher.webp", width: 1366, height: 768, caption: "GNOME activities overview with the app grid" },
-  { img: "/screenshots/gallery-xfce-apps.webp", width: 1600, height: 900, caption: "XFCE desktop with the file manager, installer and terminal" },
-  { img: "/screenshots/installer.webp", width: 1396, height: 896, caption: "Calamares installer on KDE Plasma" },
+// Thumbnails (*-640.webp) fill the strip; the full image opens in the lightbox.
+const allImages: GalleryImage[] = [
+  {
+    img: "/screenshots/gallery-plasma-terminal.webp",
+    width: 1600,
+    height: 855,
+    thumb: "/screenshots/gallery-plasma-terminal-640.webp",
+    thumbWidth: 640,
+    thumbHeight: 342,
+    alt: "KDE Plasma desktop with a terminal showing fastfetch and the ALG logo",
+    caption: "KDE Plasma edition",
+  },
+  {
+    img: "/screenshots/gallery-gnome-archer-theme-alg-dark.webp",
+    width: 1600,
+    height: 739,
+    thumb: "/screenshots/gallery-gnome-archer-theme-alg-dark-640.webp",
+    thumbWidth: 640,
+    thumbHeight: 360,
+    alt: "GNOME desktop with the Files app and Archer's theme picker, the ALG Orchis Red Dark theme applied",
+    caption: "GNOME with the ALG dark theme, applied from Archer",
+  },
+  {
+    img: "/screenshots/gallery-xfce-apps.webp",
+    width: 1600,
+    height: 900,
+    thumb: "/screenshots/gallery-xfce-apps-640.webp",
+    thumbWidth: 640,
+    thumbHeight: 360,
+    alt: "XFCE desktop with the file manager, the installer and a terminal open",
+    caption: "XFCE edition",
+  },
+  {
+    img: "/screenshots/gallery-archer-home.webp",
+    width: 672,
+    height: 529,
+    thumb: "/screenshots/gallery-archer-home-640.webp",
+    thumbWidth: 640,
+    thumbHeight: 504,
+    alt: "Archer welcome app main window with shortcuts to install ALG, drivers, system update, themes and mirrors",
+    caption: "Archer, the ALG welcome app",
+  },
+  {
+    img: "/screenshots/gallery-gnome-archer-theme-adwaita-light.webp",
+    width: 1600,
+    height: 739,
+    thumb: "/screenshots/gallery-gnome-archer-theme-adwaita-light-640.webp",
+    thumbWidth: 640,
+    thumbHeight: 360,
+    alt: "Archer's Set System Theme page on GNOME with the Adwaita Light theme selected",
+    caption: "One-click light and dark themes in Archer",
+  },
+  {
+    img: "/screenshots/gallery-archer-hardware.webp",
+    width: 763,
+    height: 750,
+    thumb: "/screenshots/gallery-archer-hardware-640.webp",
+    thumbWidth: 640,
+    thumbHeight: 629,
+    alt: "Archer's Hardware and Drivers page listing the processor, graphics card and recommended driver packages",
+    caption: "Hardware and driver detection in Archer",
+  },
+  {
+    img: "/screenshots/gallery-explorer-home.webp",
+    width: 1167,
+    height: 937,
+    thumb: "/screenshots/gallery-explorer-home-640.webp",
+    thumbWidth: 640,
+    thumbHeight: 514,
+    alt: "Explorer app store home page with featured packages such as Firefox, GIMP, VLC and Blender",
+    caption: "Explorer, the ALG app store",
+  },
+  {
+    img: "/screenshots/gallery-explorer-search.webp",
+    width: 1167,
+    height: 937,
+    thumb: "/screenshots/gallery-explorer-search-640.webp",
+    thumbWidth: 640,
+    thumbHeight: 514,
+    alt: "Explorer search results for pycharm, mixing packages from the Arch repositories and the AUR",
+    caption: "Search the Arch repositories and the AUR",
+  },
+  {
+    img: "/screenshots/gallery-explorer-install.webp",
+    width: 1167,
+    height: 937,
+    thumb: "/screenshots/gallery-explorer-install-640.webp",
+    thumbWidth: 640,
+    thumbHeight: 514,
+    alt: "Explorer's install dialog for GIMP listing the 15 packages, versions and download sizes",
+    caption: "Review what gets installed before you confirm",
+  },
+  {
+    img: "/screenshots/gallery-explorer-updates.webp",
+    width: 1150,
+    height: 935,
+    thumb: "/screenshots/gallery-explorer-updates-640.webp",
+    thumbWidth: 640,
+    thumbHeight: 520,
+    alt: "Explorer's Updates tab showing one available update with Update and Update All buttons",
+    caption: "System and AUR updates in Explorer",
+  },
+  {
+    img: "/screenshots/gallery-installer-welcome.webp",
+    width: 1526,
+    height: 774,
+    thumb: "/screenshots/gallery-installer-welcome-640.webp",
+    thumbWidth: 640,
+    thumbHeight: 325,
+    alt: "ALG installer welcome screen with its steps from Welcome to Finish, opened from Archer on the live ISO",
+    caption: "The ALG installer, launched from the live ISO",
+  },
+  {
+    img: "/screenshots/gallery-installer-partitions.webp",
+    width: 1261,
+    height: 783,
+    thumb: "/screenshots/gallery-installer-partitions-640.webp",
+    thumbWidth: 640,
+    thumbHeight: 397,
+    alt: "Installer manual partitioning page with EFI, root, home and swap partitions on a 30 GiB disk",
+    caption: "Automatic or manual partitioning",
+  },
+  {
+    img: "/screenshots/gallery-installer-summary.webp",
+    width: 1261,
+    height: 819,
+    thumb: "/screenshots/gallery-installer-summary-640.webp",
+    thumbWidth: 640,
+    thumbHeight: 416,
+    alt: "Installer summary page listing the location, keyboard and partition changes before installing",
+    caption: "Check everything before installing",
+  },
 ];
 
-const firstRow = allImages.slice(0, allImages.length / 2);
-const secondRow = allImages.slice(allImages.length / 2);
+const half = Math.ceil(allImages.length / 2);
+const firstRow = allImages.slice(0, half);
+const secondRow = allImages.slice(half);
 
 export function Gallery() {
   const sectionRef = useRef(null);
@@ -57,12 +183,12 @@ export function Gallery() {
       </motion.p>
 
       <div className="relative w-full">
-        <Marquee pauseOnHover className="[--duration:20s] relative z-10">
+        <Marquee pauseOnHover className="[--duration:50s] relative z-10">
           {firstRow.map((item) => (
             <DialogBasicImage key={item.img} {...item} />
           ))}
         </Marquee>
-        <Marquee reverse pauseOnHover className="[--duration:20s] relative z-10 mt-4">
+        <Marquee reverse pauseOnHover className="[--duration:50s] relative z-10 mt-4">
           {secondRow.map((item) => (
             <DialogBasicImage key={item.img} {...item} />
           ))}
@@ -70,6 +196,18 @@ export function Gallery() {
         <div className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-linear-to-r from-orange-100/90 to-transparent dark:from-[#09090B]/90 z-20"></div>
         <div className="pointer-events-none absolute inset-y-0 right-0 w-1/3 bg-linear-to-l from-orange-100/90 to-transparent dark:from-[#09090B]/90 z-20"></div>
       </div>
+
+      <p className="relative z-10 mt-10 px-4 text-center text-gray-600 dark:text-gray-400">
+        Want to know how it all works?{" "}
+        <a
+          href="https://docs.arkalinuxgui.org"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-semibold text-orange-600 underline-offset-4 hover:underline dark:text-orange-400"
+        >
+          Read the documentation
+        </a>
+      </p>
     </section>
   );
 }
