@@ -1,19 +1,24 @@
 "use client";
 
-import { motion, useMotionValueEvent, useScroll } from "framer-motion";
+import { motion, useMotionValueEvent, useScroll } from "motion/react";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import Image from "next/image";
+import { Link } from "next-view-transitions";
 import { useEffect, useState } from "react";
 import { Button } from "./ui/button";
 
 const navItems = {
   Downloads: "/downloads",
-  // Releases: "/releases",
+  Releases: "/releases",
   Tutorials: "/tutorials",
+  Docs: "https://docs.arkalinuxgui.org",
   Support: "https://discord.com/invite/NgAFEw9Tkf",
   Sourceforge: "https://sourceforge.net/projects/arch-linux-gui/",
   "About": "/about",
 };
+
+// External links (absolute URLs) open in a new tab.
+const isExternal = (href: string) => /^https?:\/\//.test(href);
 
 export default function CenteredDockToStickyNavbar() {
   const [isSticky, setIsSticky] = useState(false);
@@ -28,6 +33,9 @@ export default function CenteredDockToStickyNavbar() {
     ).matches;
 
     if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
+      // Reads localStorage/matchMedia after hydration so the server-rendered
+      // icon matches the first client render.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setIsDarkMode(true);
       document.documentElement.classList.add("dark");
     } else {
@@ -96,30 +104,25 @@ export default function CenteredDockToStickyNavbar() {
                 : "px-4 md:px-6 py-3"
             }`}
           >
-            <a
+            <Link
               href="/"
               className="text-xl font-bold pr-5 text-gray-900 dark:text-white"
             >
               <Image
-                src="https://github.com/arch-linux-gui/artwork/blob/dev/logo.png?raw=true"
+                src="/screenshots/logo.webp"
                 width={45}
                 height={45}
                 alt="ALG Logo"
                 className="bg-gray-900 rounded-full"
               />
-            </a>
+            </Link>
             <div className="hidden md:flex space-x-1">
               {Object.entries(navItems).map(([key, value]) => (
                 <motion.a
                   key={key}
                   href={value}
-                  target={
-                    key.includes("Support") ||
-                    key.includes("Sourceforge") ||
-                    key.includes("OSDN")
-                      ? "_blank"
-                      : ""
-                  }
+                  target={isExternal(value) ? "_blank" : undefined}
+                  rel={isExternal(value) ? "noopener noreferrer" : undefined}
                   className={`text-gray-600 dark:text-white hover:text-gray-900 dark:hover:text-white px-3 py-2 rounded-full text-sm font-medium transition-colors ${
                     isSticky ? "hover:bg-gray-100 dark:hover:bg-gray-800" : ""
                   }`}
@@ -177,13 +180,8 @@ export default function CenteredDockToStickyNavbar() {
             <a
               key={key}
               href={value}
-              target={
-                key.includes("Support") ||
-                key.includes("Sourceforge") ||
-                key.includes("OSDN")
-                  ? "_blank"
-                  : ""
-              }
+              target={isExternal(value) ? "_blank" : undefined}
+              rel={isExternal(value) ? "noopener noreferrer" : undefined}
               className="block text-gray-600 hover:rounded-full dark:text-gray-300 hover:bg-[#e2e2e7e4] dark:hover:text-white hover:bg-gray-100 dark:hover:bg-[#303037e4] px-4 py-2 text-sm font-medium"
             >
               {key}

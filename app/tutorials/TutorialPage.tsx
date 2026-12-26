@@ -53,22 +53,13 @@ const multiboot = [
 
 const archSpecific = [
   {
-    title: "Install Software from AUR (pamac as example)",
-    description: `In this video, we take a look at how to install software from the Arch User Repository (AUR). The AUR exposes the Arch Linux user to the largest software database in the entire Linux community.
-    Software in the AUR is not compiled, most of the time and has to be done locally. In this video we discuss two methods:
-    1. Manual Method with makepkg (paru is the example)
-    2. With help of an AUR helper (that was just installed in the step above), and pamac-all is the example.
-    Alternate title to this video can also be How to install Pamac. The reason pamac is not included in the ALG ISOs is because pamac is Manjaro's project. It has nothing to do with Arch directly, apart from the fact the many people actually like it.`,
-    url: "BwvQUtv1eM0",
-  },
-  {
     title: "Install Google Chrome On Arch Linux",
-    description: `This video is simillar to the above video. We take a look at how to install Google's Chrome Browser from AUR.`,
+    description: `We take a look at how to install Google's Chrome Browser from AUR.`,
     url: "f2lY3k5o84w",
   },
   {
     title: "Install Zoom On Arch Linux",
-    description: `This video is simillar to the above two videos. We take a look at how to install Zoom video conferencing tool. We see two methods, one from official ZOOM download center and second from the AUR.`,
+    description: `We take a look at how to install Zoom video conferencing tool. We see two methods, one from official ZOOM download center and second from the AUR.`,
     url: "hR97lCdizmk",
   },
 ];
@@ -100,7 +91,7 @@ const miscellaneous = [
 ];
 const TutorialPage = () => {
   return (
-    <div className="relative flex flex-col items-center px-4 sm:px-12 md:px-20 md:pb-12 lg:px-28 bg-gradient-to-br from-orange-50 to-orange-100 dark:from-[#0b0b10] dark:to-[#09090B] overflow-hidden">
+    <div className="relative flex flex-col items-center px-4 sm:px-12 md:px-20 md:pb-12 lg:px-28 bg-linear-to-br from-orange-50 to-orange-100 dark:from-[#0b0b10] dark:to-[#09090B] overflow-hidden">
       {/* Dot Grid Pattern */}
       <div className="absolute inset-0 z-0">
         <svg className="absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg">
@@ -114,14 +105,14 @@ const TutorialPage = () => {
       </div>
 
       <div className="relative z-10 w-full">
-        <h1 className="mb-8 text-3xl font-bold text-center mt-36 md:text-5xl md:mb-12 bg-clip-text text-transparent bg-gradient-to-r from-orange-500 to-orange-700 dark:from-orange-400 dark:to-orange-300">
+        <h1 className="mb-8 text-3xl font-bold text-center mt-36 md:text-5xl md:mb-12 bg-clip-text text-transparent bg-linear-to-r from-orange-500 to-orange-700 dark:from-orange-400 dark:to-orange-300">
           Installation Videos
         </h1>
 
         {install.map((video, index) => (
           <div
             key={index}
-            className="bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm rounded-2xl border border-orange-200/50 dark:border-orange-800/50 shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden mb-8"
+            className="bg-white/50 dark:bg-gray-800/50 backdrop-blur-xs rounded-2xl border border-orange-200/50 dark:border-orange-800/50 shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden mb-8"
           >
             <div className="flex flex-col md:flex-row gap-0">
               <div className="md:w-1/2 p-2">
@@ -145,14 +136,14 @@ const TutorialPage = () => {
           </div>
         ))}
 
-        <h1 className="mt-8 mb-8 text-3xl font-bold text-center md:text-5xl md:mb-12 bg-clip-text text-transparent bg-gradient-to-r from-orange-500 to-orange-700 dark:from-orange-400 dark:to-orange-300">
+        <h1 className="mt-8 mb-8 text-3xl font-bold text-center md:text-5xl md:mb-12 bg-clip-text text-transparent bg-linear-to-r from-orange-500 to-orange-700 dark:from-orange-400 dark:to-orange-300">
           Multi-Boot with other OS
         </h1>
 
         {multiboot.map((video, index) => (
           <div
             key={index}
-            className="bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm rounded-2xl border border-orange-200/50 dark:border-orange-800/50 shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden mb-8"
+            className="bg-white/50 dark:bg-gray-800/50 backdrop-blur-xs rounded-2xl border border-orange-200/50 dark:border-orange-800/50 shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden mb-8"
           >
             <div className="flex flex-col md:flex-row gap-0">
               <div className="md:w-1/2 p-2">
@@ -176,14 +167,24 @@ const TutorialPage = () => {
           </div>
         ))}
 
-        <h1 className="mt-8 mb-8 text-3xl font-bold text-center md:text-5xl md:mb-12 bg-clip-text text-transparent bg-gradient-to-r from-orange-500 to-orange-700 dark:from-orange-400 dark:to-orange-300">
+        <h1 className="mt-8 mb-8 text-3xl font-bold text-center md:text-5xl md:mb-12 bg-clip-text text-transparent bg-linear-to-r from-orange-500 to-orange-700 dark:from-orange-400 dark:to-orange-300">
           Arch Linux Specific Videos
         </h1>
+
+        <div className="bg-white/50 dark:bg-gray-800/50 backdrop-blur-xs rounded-2xl border border-orange-200/50 dark:border-orange-800/50 shadow-lg p-6 md:p-8 mb-8">
+          <h2 className="mb-3 text-xl font-bold md:text-2xl text-gray-800 dark:text-gray-100">
+            Installing AUR software on ALG
+          </h2>
+          <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
+            ALG installs software from the AUR with Explorer, its app store. Explorer shows you each PKGBUILD to
+            approve and builds the package as your user. You don&apos;t need an AUR helper such as yay or paru.
+          </p>
+        </div>
 
         {archSpecific.map((video, index) => (
           <div
             key={index}
-            className="bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm rounded-2xl border border-orange-200/50 dark:border-orange-800/50 shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden mb-8"
+            className="bg-white/50 dark:bg-gray-800/50 backdrop-blur-xs rounded-2xl border border-orange-200/50 dark:border-orange-800/50 shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden mb-8"
           >
             <div className="flex flex-col md:flex-row gap-0">
               <div className="md:w-1/2 p-2">
@@ -207,14 +208,14 @@ const TutorialPage = () => {
           </div>
         ))}
 
-        <h1 className="mt-8 mb-8 text-3xl font-bold text-center md:text-5xl md:mb-12 bg-clip-text text-transparent bg-gradient-to-r from-orange-500 to-orange-700 dark:from-orange-400 dark:to-orange-300">
+        <h1 className="mt-8 mb-8 text-3xl font-bold text-center md:text-5xl md:mb-12 bg-clip-text text-transparent bg-linear-to-r from-orange-500 to-orange-700 dark:from-orange-400 dark:to-orange-300">
           Miscellaneous Topics
         </h1>
 
         {miscellaneous.map((video, index) => (
           <div
             key={index}
-            className="bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm rounded-2xl border border-orange-200/50 dark:border-orange-800/50 shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden mb-8"
+            className="bg-white/50 dark:bg-gray-800/50 backdrop-blur-xs rounded-2xl border border-orange-200/50 dark:border-orange-800/50 shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden mb-8"
           >
             <div className="flex flex-col md:flex-row gap-0">
               <div className="md:w-1/2 p-2">
@@ -240,7 +241,7 @@ const TutorialPage = () => {
 
         {/* Videos from Other Creators Section */}
         <div className="mt-16 mb-8">
-          <h1 className="mb-8 text-3xl font-bold text-center md:text-5xl md:mb-12 bg-clip-text text-transparent bg-gradient-to-r from-orange-500 to-orange-700 dark:from-orange-400 dark:to-orange-300">
+          <h1 className="mb-8 text-3xl font-bold text-center md:text-5xl md:mb-12 bg-clip-text text-transparent bg-linear-to-r from-orange-500 to-orange-700 dark:from-orange-400 dark:to-orange-300">
             Videos from Other Creators
           </h1>
           <CommunityVideos />
@@ -273,7 +274,7 @@ const CommunityVideos = () => {
   };
 
   return (
-    <div className="bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm rounded-2xl border border-orange-200/50 dark:border-orange-800/50 shadow-lg overflow-hidden p-4 md:p-8 max-w-5xl mx-auto">
+    <div className="bg-white/50 dark:bg-gray-800/50 backdrop-blur-xs rounded-2xl border border-orange-200/50 dark:border-orange-800/50 shadow-lg overflow-hidden p-4 md:p-8 max-w-5xl mx-auto">
       <div className="relative">
         <div className="relative rounded-xl overflow-hidden border-2 border-orange-200 dark:border-orange-800/50 shadow-lg aspect-video">
           <Suspense fallback={<Loader />}>

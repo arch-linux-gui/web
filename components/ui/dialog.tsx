@@ -8,6 +8,7 @@ import React, {
   useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
 } from "react";
 import {
   motion,
@@ -15,7 +16,7 @@ import {
   MotionConfig,
   Transition,
   Variant,
-} from "framer-motion";
+} from "motion/react";
 import { createPortal } from "react-dom";
 import { cn } from "@/lib/utils";
 import useClickOutside from "@/hooks/useClickOutside";
@@ -111,6 +112,7 @@ function DialogTrigger({
       onKeyDown={handleKeyDown}
       style={style}
       role="button"
+      tabIndex={0}
       aria-haspopup="dialog"
       aria-expanded={isOpen}
       aria-controls={`dialog-content-${uniqueId}`}
@@ -210,14 +212,16 @@ type DialogContainerProps = {
   style?: React.CSSProperties;
 };
 
+const subscribeNoop = () => () => {};
+
 function DialogContainer({ children }: DialogContainerProps) {
   const { isOpen, uniqueId } = useDialog();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-    return () => setMounted(false);
-  }, []);
+  // false during SSR and hydration, true afterwards (portal target exists).
+  const mounted = useSyncExternalStore(
+    subscribeNoop,
+    () => true,
+    () => false,
+  );
 
   if (!mounted) return null;
 
@@ -227,7 +231,7 @@ function DialogContainer({ children }: DialogContainerProps) {
         <>
           <motion.div
             key={`backdrop-${uniqueId}`}
-            className="fixed inset-0 h-full w-full bg-white/40 backdrop-blur-sm dark:bg-black/40"
+            className="fixed inset-0 h-full w-full bg-white/40 backdrop-blur-xs dark:bg-black/40"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -327,15 +331,22 @@ type DialogImageProps = {
   alt: string;
   className?: string;
   style?: React.CSSProperties;
+  width?: number;
+  height?: number;
+  loading?: "eager" | "lazy";
 };
 
-function DialogImage({ src, alt, className, style }: DialogImageProps) {
+function DialogImage({ src, alt, className, style, width, height, loading }: DialogImageProps) {
   const { uniqueId } = useDialog();
 
   return (
     <motion.img
       src={src}
       alt={alt}
+      width={width}
+      height={height}
+      loading={loading}
+      decoding="async"
       className={cn(className)}
       layoutId={`dialog-img-${uniqueId}`}
       style={style}

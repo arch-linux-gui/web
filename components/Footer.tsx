@@ -11,6 +11,14 @@ export default function Footer() {
               &copy; {new Date().getFullYear()} ALG Team
             </div>
             <div className="flex flex-col items-center space-y-2 md:flex-row md:space-y-0 md:space-x-8">
+              <a
+                href="https://docs.arkalinuxgui.org"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[12px] md:text-sm opacity-70 hover:opacity-100 transition-opacity duration-300"
+              >
+                Documentation
+              </a>
               {/* <Link
                 href="/JoinUs"
                 className="text-[12px] md:text-sm opacity-70 hover:opacity-100 transition-opacity duration-300"

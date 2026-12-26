@@ -4,7 +4,7 @@ import {
   motion,
   TargetAndTransition,
   Variants,
-} from "framer-motion";
+} from "motion/react";
 import React from "react";
 import { cn } from "@/lib/utils";
 
@@ -13,7 +13,7 @@ type PresetType = "blur" | "shake" | "scale" | "fade" | "slide";
 type TextEffectProps = {
   children: string;
   per?: "word" | "char" | "line";
-  as?: keyof JSX.IntrinsicElements;
+  as?: keyof React.JSX.IntrinsicElements;
   variants?: {
     container?: Variants;
     item?: Variants;

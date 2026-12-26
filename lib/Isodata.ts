@@ -1,7 +1,8 @@
 
-interface IsoLinks {
+export interface IsoLinks {
     sourceforge: string;
     checksum: string;
+    checksumAlgorithm: "SHA1" | "SHA256";
 }
 
 interface IsoData {
@@ -16,27 +17,30 @@ interface ReleaseData {
 }
 
 export const releaseData: ReleaseData = {
-    releaseVer: "v2025.10",
-    releaseDate: "October 2025"
+    releaseVer: "v2026.12",
+    releaseDate: "December 2026"
 }
 
 export const themedIso: IsoData = {
     kde: {
         sourceforge:
-            "https://sourceforge.net/projects/arch-linux-gui/files/alg-plasma-2025.10-x86_64.iso/download",
+            "https://sourceforge.net/projects/arch-linux-gui/files/alg-plasma-2026.12-x86_64.iso/download",
         checksum:
-            "13664efdb1dfe03c98de9d4f020b9ca2547f32eb",
+            "dc2fde51d2a800bdf43dde897a624e26dc18f62b5e40b029efa07b4bd37f75f4",
+        checksumAlgorithm: "SHA256",
     },
     gnome: {
         sourceforge:
-            "https://sourceforge.net/projects/arch-linux-gui/files/alg-gnome-2025.10-x86_64.iso/download",
+            "https://sourceforge.net/projects/arch-linux-gui/files/alg-gnome-2026.12-x86_64.iso/download",
         checksum:
-            "9ab46ec682f30b1ea5d1d499676aded294b39953",
+            "0954f239d3db88a461fadc335ae4f12ad00890a2016d6378f33d87ee7c753528",
+        checksumAlgorithm: "SHA256",
     },
     xfce: {
         sourceforge:
-            "https://sourceforge.net/projects/arch-linux-gui/files/alg-xfce-2025.10-x86_64.iso/download",
+            "https://sourceforge.net/projects/arch-linux-gui/files/alg-xfce-2026.12-x86_64.iso/download",
         checksum:
-            "5ffd125d9bf67ca133278f33db8175c695aa12e9",
+            "ef5a4e6f382ac856af810f27ce2fd910e371f190ac1e2c502207fa6b5591132c",
+        checksumAlgorithm: "SHA256",
     },
 };

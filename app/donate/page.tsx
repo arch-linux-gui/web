@@ -1,9 +1,11 @@
 import DonationPage from "./Donates";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = {
-  title: "Donate | ALG",
-  description: "ALG",
-};
+export const metadata = pageMetadata(
+  "Donate",
+  "Support Arka Linux GUI with a donation that helps the team maintain ALG and keep it free for everyone.",
+  "/donate",
+);
 
 export default function Donate() {
   return (
